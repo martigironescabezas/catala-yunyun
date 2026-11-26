@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="加泰语">
+<link rel="apple-touch-icon" href="icona.png">
+<link rel="icon" href="icona.png">
+<title>加泰罗尼亚语</title>
+<style>
+/* El mateix disseny que «Xinès a Xangai»: un mapa de metro. Cada dia és una línia de parades
+   i la setmana, una línia d'estacions. Sense fonts externes: a la Xina Google Fonts no carrega. */
+:root {
+  --paper: #eef2f1; --surface: #ffffff; --surface-2: #e3e9e7;
+  --ink: #141a1c; --ink-2: #455256; --muted: #6c787c;
+  --line: #d3dbd9; --line-strong: #a9b5b2;
+  --seal: #c41e2e; --on-seal: #ffffff;
+  --done: #127e66; --on-done: #ffffff; --done-soft: #d3ece4;
+  --heat-0: #dde4e2; --heat-1: #b3dccd; --heat-2: #73bfa5; --heat-3: #2f977a; --heat-4: #0f6a53; --on-heat-4: #ffffff;
+  --focus: #1f3fd6;
+  --f-display: "Avenir Next Condensed", "DIN Condensed", "Arial Narrow", "PingFang SC", system-ui, sans-serif;
+  --f-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --f-zh: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1415; --surface: #172022; --surface-2: #1f292b;
+    --ink: #e8eeec; --ink-2: #b2bec0; --muted: #8b979a;
+    --line: #273234; --line-strong: #3e4c4f;
+    --seal: #e5484f; --on-seal: #ffffff;
+    --done: #35bd95; --on-done: #07201a; --done-soft: #163a31;
+    --heat-0: #212a2c; --heat-1: #1b463b; --heat-2: #1f6b55; --heat-3: #2a9674; --heat-4: #4cc9a0; --on-heat-4: #07201a;
+    --focus: #8aa5ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1415; --surface: #172022; --surface-2: #1f292b;
+  --ink: #e8eeec; --ink-2: #b2bec0; --muted: #8b979a;
+  --line: #273234; --line-strong: #3e4c4f;
+  --seal: #e5484f; --on-seal: #ffffff;
+  --done: #35bd95; --on-done: #07201a; --done-soft: #163a31;
+  --heat-0: #212a2c; --heat-1: #1b463b; --heat-2: #1f6b55; --heat-3: #2a9674; --heat-4: #4cc9a0; --on-heat-4: #07201a;
+  --focus: #8aa5ff;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.45; -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+p { margin: 0; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; letter-spacing: .01em; text-wrap: balance; margin: 0; }
+.app { max-width: 560px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: calc(14px + env(safe-area-inset-top, 0px)) calc(96px + env(safe-area-inset-bottom, 0px)); }
+.vista { display: grid; gap: 18px; }
+.zh { font-family: var(--f-zh); }
+.ca { font-family: var(--f-body); }
+.eyebrow { font-family: var(--f-display); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.estat { font-size: 14px; color: var(--muted); }
+
+/* Capçalera del dia */
+.cap { display: grid; gap: 6px; }
+.cap-nav { display: flex; align-items: center; gap: 8px; }
+.cap-nav .eyebrow { flex: 1; min-width: 0; text-align: center; }
+.icona-btn { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); display: grid; place-items: center; cursor: pointer; font-size: 22px; line-height: 1; padding: 0; }
+.icona-btn:disabled { opacity: .35; cursor: default; }
+.cap-titol { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px; }
+.cap h1 { font-size: 40px; line-height: 1.05; }
+.cap .meta { color: var(--muted); font-size: 15px; }
+.segell { width: 62px; height: 62px; background: var(--seal); color: var(--on-seal); font-family: var(--f-zh); font-weight: 700; font-size: 21px; display: grid; place-items: center; border-radius: 7px; transform: rotate(-8deg); box-shadow: inset 0 0 0 3px var(--seal), inset 0 0 0 5px var(--on-seal); }
+.segell.estampa { animation: estampa .45s cubic-bezier(.2, .9, .3, 1.3); }
+@keyframes estampa { from { transform: rotate(-8deg) scale(1.8); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .segell.estampa { animation: none; } }
+.barra { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
+.barra span { height: 6px; border-radius: 3px; background: var(--line); }
+.barra span.fet { background: var(--done); }
+
+/* La ruta del dia */
+.ruta { list-style: none; margin: 0; padding: 0; }
+.parada { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; padding-bottom: 28px; }
+.parada::before { content: ""; position: absolute; left: 18px; top: 40px; bottom: 0; width: 4px; border-radius: 2px; background: var(--line-strong); }
+.parada:last-child { padding-bottom: 4px; }
+.parada:last-child::before { display: none; }
+.parada.fet::before { background: var(--done); }
+.punt { width: 40px; height: 40px; border-radius: 50%; border: 4px solid var(--line-strong); background: var(--surface); cursor: pointer; display: grid; place-items: center; padding: 0; color: transparent; }
+.punt svg { width: 18px; height: 18px; }
+.parada.fet .punt { background: var(--done); border-color: var(--done); color: var(--on-done); }
+.parada-cos { min-width: 0; display: grid; gap: 10px; padding-top: 5px; }
+.parada-cap { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.parada-cap h2 { font-size: 25px; line-height: 1.1; }
+.min { font-family: var(--f-display); font-weight: 600; font-size: 14px; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+.parada-cos > p { color: var(--ink-2); }
+audio { width: 100%; height: 42px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); cursor: pointer; font-weight: 600; text-align: center; }
+.btn.primari { background: var(--seal); border-color: var(--seal); color: var(--on-seal); }
+.btn.toggle { justify-content: flex-start; text-align: left; }
+.btn.toggle::before { content: ""; flex: none; width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--line-strong); }
+.btn.toggle[aria-pressed="true"] { background: var(--done-soft); border-color: var(--done); }
+.btn.toggle[aria-pressed="true"]::before { background: var(--done); border-color: var(--done); box-shadow: inset 0 0 0 3px var(--done-soft); }
+.btn:disabled { opacity: .55; cursor: default; }
+.fila { display: flex; flex-wrap: wrap; gap: 8px; }
+
+details.plec > summary { cursor: pointer; font-weight: 600; min-height: 32px; display: flex; align-items: center; gap: 8px; list-style: none; }
+details.plec > summary::-webkit-details-marker { display: none; }
+details.plec > summary::before { content: ""; border-left: 7px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; transition: transform .15s; }
+details.plec[open] > summary::before { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { details.plec > summary::before { transition: none; } }
+.frases { list-style: none; margin: 4px 0 0; padding: 0; display: grid; }
+.frase { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); }
+.frase-text { min-width: 0; display: grid; gap: 1px; }
+.frase .ca { font-size: 20px; line-height: 1.3; font-weight: 600; }
+.frase .zh { font-size: 15px; color: var(--ink-2); }
+.frase .resp { font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 4px; }
+.frase .resp .ca { font-size: 17px; }
+.play { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.play.petit { width: 30px; height: 30px; }
+.play svg { width: 16px; height: 16px; }
+.play.sona { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.etiqueta { font-family: var(--f-display); font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.bloc { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; gap: 12px; }
+.bloc h2 { font-size: 24px; }
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.checklist li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: start; }
+.check { width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--line-strong); background: var(--surface); cursor: pointer; display: grid; place-items: center; padding: 0; color: transparent; }
+.check svg { width: 16px; height: 16px; }
+.check[aria-pressed="true"] { background: var(--done); border-color: var(--done); color: var(--on-done); }
+
+/* Setmana */
+.linia { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.linia::before { content: ""; position: absolute; left: 7%; right: 7%; top: 19px; height: 4px; border-radius: 2px; background: var(--line-strong); }
+.estacio { position: relative; display: grid; justify-items: center; gap: 4px; border: 0; background: none; padding: 0; cursor: pointer; }
+.estacio:disabled { cursor: default; }
+.estacio .punt-e { width: 42px; height: 42px; border-radius: 50%; border: 4px solid var(--line-strong); background: var(--surface); display: grid; place-items: center; font-family: var(--f-display); font-weight: 700; font-size: 16px; }
+.estacio.parcial .punt-e { border-color: var(--done); }
+.estacio.fet .punt-e { background: var(--seal); border-color: var(--seal); color: var(--on-seal); border-radius: 7px; transform: rotate(-6deg); font-family: var(--f-zh); font-size: 18px; }
+.estacio .nom { font-family: var(--f-display); font-weight: 700; font-size: 14px; letter-spacing: .04em; }
+.estacio.avui .nom { color: var(--seal); }
+.dies { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.dia-fila { width: 100%; display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; text-align: left; }
+.dia-fila:disabled { cursor: default; opacity: .7; }
+.dia-fila.avui { border-color: var(--ink); }
+.dia-fila .data { font-family: var(--f-display); font-weight: 700; font-size: 16px; line-height: 1.1; }
+.dia-fila .tema { font-weight: 600; }
+.dia-fila .sub { font-size: 14px; color: var(--muted); }
+.chip { font-family: var(--f-display); font-weight: 600; font-size: 14px; letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line-strong); white-space: nowrap; }
+.chip.fet { background: var(--seal); color: var(--on-seal); border-color: var(--seal); font-family: var(--f-zh); }
+
+/* Progrés */
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 520px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; align-content: start; }
+.kpi .label { font-size: 14px; color: var(--ink-2); }
+.kpi .valor { font-family: var(--f-display); font-weight: 700; font-size: 38px; line-height: 1.05; }
+.kpi .valor small { font-size: 18px; color: var(--muted); font-weight: 600; }
+.kpi .peu { font-size: 13px; color: var(--muted); }
+.graella { display: grid; grid-template-columns: 34px repeat(7, minmax(0, 1fr)); gap: 5px; align-items: center; }
+.graella .cap-col { font-family: var(--f-display); font-size: 13px; font-weight: 600; color: var(--muted); text-align: center; }
+.graella .cap-fila { font-family: var(--f-zh); font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.cel { aspect-ratio: 1; max-width: 100%; border-radius: 6px; border: 0; background: var(--heat-0); cursor: pointer; padding: 0; font-family: var(--f-zh); font-weight: 700; font-size: 15px; color: var(--on-heat-4); }
+.cel.n1 { background: var(--heat-1); } .cel.n2 { background: var(--heat-2); } .cel.n3 { background: var(--heat-3); } .cel.n4 { background: var(--heat-4); }
+.cel.futur { background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); cursor: default; }
+.cel.avui { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+.cel.sel { outline: 3px solid var(--focus); outline-offset: 2px; }
+.llegenda { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 13px; color: var(--muted); }
+.llegenda span { display: inline-flex; align-items: center; gap: 5px; }
+.llegenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.taula-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-weight: 600; color: var(--ink-2); }
+.costat { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.costat li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: center; }
+.costat .ca { font-weight: 600; }
+.costat .zh { font-size: 14px; color: var(--muted); }
+.copia textarea { width: 100%; min-height: 80px; font: 12px/1.4 ui-monospace, monospace; padding: 10px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); }
+
+/* Repàs */
+.targeta { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 18px; display: grid; gap: 12px; justify-items: center; text-align: center; min-height: 300px; align-content: center; }
+.targeta .zh { font-size: 32px; line-height: 1.3; font-weight: 600; }
+.targeta .zh.petit { font-size: 18px; font-weight: 400; color: var(--ink-2); }
+.targeta .ca { font-size: 34px; line-height: 1.2; font-weight: 700; }
+.targeta .resp { display: grid; gap: 4px; justify-items: center; padding-top: 10px; border-top: 1px dashed var(--line-strong); width: 100%; }
+.targeta .resp .ca { font-size: 24px; }
+.targeta .resp .zh { font-size: 16px; font-weight: 400; color: var(--ink-2); }
+.play.gran { width: 64px; height: 64px; }
+.play.gran svg { width: 26px; height: 26px; }
+.glossa { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; }
+.frase .glossa, .esc .glossa { justify-content: flex-start; margin-top: 2px; }
+.mot { display: grid; justify-items: center; line-height: 1.25; }
+.mot .ca { font-size: 15px !important; font-weight: 600 !important; }
+.mot .zh { font-size: 12px !important; color: var(--muted) !important; font-weight: 400 !important; }
+.esc, .lect { display: grid; gap: 12px; min-width: 0; }
+.esc h3, .lect h3 { margin: 0; font-size: 20px; }
+.esc .btn, .lect .btn { justify-self: start; }
+.esc-play { display: flex; align-items: center; gap: 12px; }
+.esc-preg { font-weight: 600; margin: 0; }
+.esc-ops { display: grid; gap: 8px; }
+.esc .esc-ops .btn { justify-self: stretch; text-align: left; }
+.btn.ok, .btn.ok:disabled { border-color: var(--done); color: var(--done); opacity: 1; }
+.btn.ko, .btn.ko:disabled { border-color: var(--seal); color: var(--seal); opacity: 1; }
+.esc-ca { font-size: 22px; font-weight: 700; margin: 0; }
+.esc-zh { font-size: 16px; color: var(--ink-2); margin: 0; }
+.hist { font-size: 22px; line-height: 1.75; }
+.hist p { margin: 0 0 12px; }
+.hist .signe { color: var(--ink-2); }
+.hist .g { white-space: nowrap; display: inline-block; }
+.m { border: 0; background: none; color: inherit; font: inherit; line-height: inherit; padding: 0 1px; margin: 0; cursor: pointer; border-radius: 4px; display: inline-block; }
+.m.nova { text-decoration: underline dotted var(--ink-2); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.m[aria-pressed="true"] { background: var(--surface-2); }
+.full { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: calc(64px + env(safe-area-inset-bottom, 0px)); width: min(528px, calc(100vw - 32px)); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; box-shadow: 0 6px 24px rgba(0, 0, 0, .18); }
+.full-cap { display: flex; align-items: baseline; gap: 10px; }
+.full-cap .ca { font-size: 26px; line-height: 1.2; font-weight: 700; }
+.full-x { margin-left: auto; align-self: flex-start; width: 36px; height: 36px; border: 0; background: none; color: var(--ink-2); font-size: 24px; line-height: 1; cursor: pointer; }
+.full-zh { margin: 0; font-size: 20px; font-weight: 600; }
+.full-frase { display: flex; gap: 10px; align-items: center; font-size: 15px; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 8px; }
+.full-frase .play { flex: none; }
+.respostes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.respostes .btn { min-height: 56px; }
+.btn.be { background: var(--done); border-color: var(--done); color: var(--on-done); }
+
+/* Navegació inferior */
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--line); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.nav-in { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.nav button { display: grid; justify-items: center; gap: 2px; padding: 8px 0 10px; border: 0; background: none; cursor: pointer; color: var(--muted); font-family: var(--f-zh); font-weight: 600; font-size: 12px; }
+.nav button[aria-current="page"] { color: var(--seal); }
+.nav svg { width: 24px; height: 24px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <main>
+    <section class="vista" id="v-avui" aria-label="今天"></section>
+    <section class="vista" id="v-repas" aria-label="复习" hidden></section>
+    <section class="vista" id="v-setmana" aria-label="本周" hidden></section>
+    <section class="vista" id="v-progres" aria-label="进度" hidden></section>
+  </main>
+</div>
+<nav class="nav" aria-label="页面"><div class="nav-in" id="nav"></div></nav>
+
+<script>
+(() => {
+"use strict";
+const SETMANES = [{"num": 1, "titol": "第一周：开口说", "dies": [{"n": 1, "tema": "打招呼", "frases": [{"t": "D", "zh": "你好！", "ca": "Hola!", "mots": [["Hola", "你好"]], "so": "so/c_d254b39a0e12.mp3"}, {"t": "D", "zh": "谢谢！", "ca": "Gràcies!", "mots": [["Gràcies", "谢谢"]], "so": "so/c_e07495422271.mp3"}, {"t": "E", "zh": "怎么样？", "ca": "Què tal?", "mots": [["Què tal", "怎么样"]], "resp": "Bé, i tu?", "resp_zh": "挺好的，你呢？", "resp_mots": [["Bé", "好"], ["i", "和 / 那"], ["tu", "你"]], "so": "so/c_b9a61c0fd8d5.mp3", "resp_so": "so/c_172655b8b71d.mp3"}, {"t": "D", "zh": "再见！", "ca": "Adéu!", "mots": [["Adéu", "再见"]], "so": "so/c_feccb23e2dfe.mp3"}], "escena": {"titol": "在楼下", "situacio": "早上，芸芸在楼下遇到Martí。", "pregunta": {"q": "他们在做什么？", "ops": ["打招呼", "点咖啡", "问路"], "ok": 0}, "noves": [{"c": "bon dia", "z": "早上好", "so": "so/c_cc7d18bbdb7a.mp3"}], "audio": "so/escolta1_4c396cac.mp3", "pausat": "so/pauses1_7e8364a6.mp3", "linies": [{"qui": "H", "ca": "Hola, Yunyun! Bon dia!", "zh": "你好，芸芸！早上好！", "mots": [["Hola", "你好"], ["Yunyun", "芸芸"], ["Bon dia", "早上好"]], "n": [0.0, 4.67], "p": [0.0, 8.12]}, {"qui": "D", "ca": "Hola! Bon dia!", "zh": "你好！早上好！", "mots": [["Hola", "你好"], ["Bon dia", "早上好"]], "n": [5.12, 8.87], "p": [9.32, 14.6]}, {"qui": "H", "ca": "Què tal?", "zh": "怎么样？", "mots": [["Què tal", "怎么样"]], "n": [9.32, 11.5], "p": [15.8, 17.98]}, {"qui": "D", "ca": "Bé, i tu?", "zh": "挺好的，你呢？", "mots": [["Bé", "好"], ["i", "和 / 那"], ["tu", "你"]], "n": [11.95, 14.45], "p": [19.18, 24.32]}, {"qui": "H", "ca": "Bé, bé. Adéu!", "zh": "挺好，挺好。再见！", "mots": [["Bé", "好"], ["bé", "好"], ["Adéu", "再见"]], "n": [14.9, 18.78], "p": [25.52, 33.64]}, {"qui": "D", "ca": "Adéu!", "zh": "再见！", "mots": [["Adéu", "再见"]], "n": [19.23, 21.4], "p": [34.84, 37.01]}]}, "historia": {"titol": "Bon dia", "audio": "so/historia1_bf679d90.mp3", "frases": [{"par": true, "ca": "És el matí.", "zh": "早上了。", "t": [0.0, 2.41], "mots": [["És", "是", 1], ["el", "（冠词）", 0], ["matí", "早上", 1], ["."]]}, {"par": false, "ca": "La Yunyun baixa al carrer.", "zh": "芸芸下楼到街上。", "t": [2.91, 6.24], "mots": [["La", "（冠词）", 0], ["Yunyun", "芸芸", 0], ["baixa", "下楼 / 下去", 1], ["al", "在 / 到", 1], ["carrer", "街上", 1], ["."]]}, {"par": false, "ca": "Veu en Martí.", "zh": "她看到了Martí。", "t": [6.74, 9.39], "mots": [["Veu", "看到", 1], ["en", "（男名前的冠词）", 0], ["Martí", "Martí", 0], ["."]]}, {"par": false, "ca": "«Hola, Martí!»", "zh": "“你好，Martí！”", "t": [9.89, 12.9], "mots": [["«"], ["Hola", "你好", 0], [","], ["Martí", "Martí", 0], ["!»"]]}, {"par": false, "ca": "«Hola! Què tal?»", "zh": "“你好！怎么样？”", "t": [13.4, 17.13], "mots": [["«"], ["Hola", "你好", 0], ["!"], ["Què tal", "怎么样", 0], ["?»"]]}, {"par": false, "ca": "«Bé, i tu?»", "zh": "“挺好的，你呢？”", "t": [17.63, 20.4], "mots": [["«"], ["Bé", "好", 0], [","], ["i", "和 / 那", 0], ["tu", "你", 0], ["?»"]]}, {"par": false, "ca": "«Bé. Adéu!»", "zh": "“挺好。再见！”", "t": [20.9, 24.47], "mots": [["«"], ["Bé", "好", 0], ["."], ["Adéu", "再见", 0], ["!»"]]}], "noves": [{"c": "és", "z": "是", "so": "so/c_a1de7d995d0e.mp3"}, {"c": "matí", "z": "早上", "so": "so/c_459f898fe862.mp3"}, {"c": "baixa", "z": "下楼 / 下去", "so": "so/c_966afa925e73.mp3"}, {"c": "al", "z": "在 / 到", "so": "so/c_dd4b343062dc.mp3"}, {"c": "carrer", "z": "街上", "so": "so/c_56df7c9b843e.mp3"}, {"c": "veu", "z": "看到", "so": "so/c_b5f571f6c3f7.mp3"}]}}, {"n": 2, "tema": "认识人", "frases": [{"t": "E", "zh": "你叫什么名字？", "ca": "Com et dius?", "mots": [["Com", "怎么 / 怎么样"], ["et", "你（宾语）"], ["dius", "你叫 / 你说"]], "resp": "Em dic Yunyun. I tu?", "resp_zh": "我叫芸芸。你呢？", "resp_mots": [["Em dic", "我叫"], ["Yunyun", "芸芸"], ["I", "和 / 那"], ["tu", "你"]], "so": "so/c_ee46deeed9d6.mp3", "resp_so": "so/c_c0345bfc25d1.mp3"}, {"t": "E", "zh": "你是哪里人？", "ca": "D'on ets?", "mots": [["D'on", "从哪里"], ["ets", "你是"]], "resp": "Sóc xinesa.", "resp_zh": "我是中国人。", "resp_mots": [["Sóc", "我是 / 我在"], ["xinesa", "中国人（女）"]], "so": "so/c_896604576aab.mp3", "resp_so": "so/c_1109fa824387.mp3"}, {"t": "D", "zh": "很高兴认识你！", "ca": "Encantada!", "mots": [["Encantada", "很高兴认识你（女）"]], "so": "so/c_5744994b356a.mp3"}, {"t": "D", "zh": "我会说一点加泰罗尼亚语。", "ca": "Parlo una mica de català.", "mots": [["Parlo", "我说（语言）"], ["una mica", "一点"], ["de", "的 / 从"], ["català", "加泰罗尼亚语"]], "so": "so/c_0938617dc0c7.mp3"}], "escena": {"titol": "朋友的朋友", "situacio": "芸芸和Martí在一起，Martí的朋友Pau来了。", "pregunta": {"q": "Pau问了芸芸什么？", "ops": ["她是哪里人", "她几岁", "她住在哪儿"], "ok": 0}, "noves": [{"c": "encantat", "z": "很高兴认识你（男）", "so": "so/c_da7d4c4711f0.mp3"}, {"c": "parles", "z": "你说（语言）", "so": "so/c_82d79bca6249.mp3"}], "audio": "so/escolta2_780a33fe.mp3", "pausat": "so/pauses2_269d5252.mp3", "linies": [{"qui": "H", "ca": "Hola! Sóc en Pau. Com et dius?", "zh": "你好！我是Pau。你叫什么名字？", "mots": [["Hola", "你好"], ["Sóc", "我是 / 我在"], ["en", "（男名前的冠词）"], ["Pau", "Pau"], ["Com", "怎么 / 怎么样"], ["et", "你（宾语）"], ["dius", "你叫 / 你说"]], "n": [0.0, 5.63], "p": [0.0, 8.36]}, {"qui": "D", "ca": "Em dic Yunyun. Encantada!", "zh": "我叫芸芸。很高兴认识你！", "mots": [["Em dic", "我叫"], ["Yunyun", "芸芸"], ["Encantada", "很高兴认识你（女）"]], "n": [6.08, 10.7], "p": [9.56, 15.37]}, {"qui": "H", "ca": "Encantat! D'on ets?", "zh": "很高兴认识你！你是哪里人？", "mots": [["Encantat", "很高兴认识你（男）"], ["D'on", "从哪里"], ["ets", "你是"]], "n": [11.15, 15.14], "p": [16.57, 21.79]}, {"qui": "D", "ca": "Sóc xinesa.", "zh": "我是中国人。", "mots": [["Sóc", "我是 / 我在"], ["xinesa", "中国人（女）"]], "n": [15.59, 18.1], "p": [22.99, 25.5]}, {"qui": "H", "ca": "Parles català?", "zh": "你会说加泰罗尼亚语吗？", "mots": [["Parles", "你说（语言）"], ["català", "加泰罗尼亚语"]], "n": [18.55, 21.06], "p": [26.7, 29.2]}, {"qui": "D", "ca": "Una mica.", "zh": "一点点。", "mots": [["Una mica", "一点"]], "n": [21.51, 23.73], "p": [30.4, 32.62]}]}, "historia": {"titol": "En Pau", "audio": "so/historia2_81b94952.mp3", "frases": [{"par": true, "ca": "La Yunyun és amb en Martí.", "zh": "芸芸和Martí在一起。", "t": [0.0, 3.4], "mots": [["La", "（冠词）", 0], ["Yunyun", "芸芸", 0], ["és", "是", 0], ["amb", "和 / 跟", 1], ["en", "（男名前的冠词）", 0], ["Martí", "Martí", 0], ["."]]}, {"par": false, "ca": "Arriba en Pau.", "zh": "Pau来了。", "t": [3.9, 6.52], "mots": [["Arriba", "到 / 来了", 1], ["en", "（男名前的冠词）", 0], ["Pau", "Pau", 0], ["."]]}, {"par": false, "ca": "En Pau és amic d'en Martí.", "zh": "Pau是Martí的朋友。", "t": [7.02, 10.42], "mots": [["En", "（男名前的冠词）", 0], ["Pau", "Pau", 0], ["és", "是", 0], ["amic", "朋友", 1], ["d'en", "……的（男名前）", 1], ["Martí", "Martí", 0], ["."]]}, {"par": false, "ca": "«Com et dius?»", "zh": "“你叫什么名字？”", "t": [10.92, 13.5], "mots": [["«"], ["Com", "怎么 / 怎么样", 0], ["et", "你（宾语）", 0], ["dius", "你叫 / 你说", 0], ["?»"]]}, {"par": false, "ca": "«Em dic Yunyun.»", "zh": "“我叫芸芸。”", "t": [14.0, 16.92], "mots": [["«"], ["Em dic", "我叫", 0], ["Yunyun", "芸芸", 0], [".»"]]}, {"par": false, "ca": "«Parles català?»", "zh": "“你会说加泰罗尼亚语吗？”", "t": [17.42, 20.26], "mots": [["«"], ["Parles", "你说（语言）", 0], ["català", "加泰罗尼亚语", 0], ["?»"]]}, {"par": false, "ca": "«Una mica.»", "zh": "“一点点。”", "t": [20.76, 23.27], "mots": [["«"], ["Una mica", "一点", 0], [".»"]]}, {"par": false, "ca": "En Pau parla molt ràpid.", "zh": "Pau说话很快。", "t": [23.77, 27.19], "mots": [["En", "（男名前的冠词）", 0], ["Pau", "Pau", 0], ["parla", "说话", 1], ["molt", "很", 1], ["ràpid", "快", 1], ["."]]}], "noves": [{"c": "amb", "z": "和 / 跟", "so": "so/c_b3508384ea2f.mp3"}, {"c": "arriba", "z": "到 / 来了", "so": "so/c_c1b9e64375bb.mp3"}, {"c": "amic", "z": "朋友", "so": "so/c_24caa51954e9.mp3"}, {"c": "d'en", "z": "……的（男名前）", "so": "so/c_6ce61c39fd1d.mp3"}, {"c": "parla", "z": "说话", "so": "so/c_15e6a551e2be.mp3"}, {"c": "molt", "z": "很", "so": "so/c_b56ff52c122d.mp3"}, {"c": "ràpid", "z": "快", "so": "so/c_16e210a4e940.mp3"}]}}, {"n": 3, "tema": "听不懂的时候", "frases": [{"t": "D", "zh": "我听不懂。", "ca": "No ho entenc.", "mots": [["No", "不"], ["ho", "这个 / 它"], ["entenc", "我懂"]], "so": "so/c_3c2cc0f30a1a.mp3"}, {"t": "D", "zh": "请慢一点。", "ca": "Més a poc a poc, si us plau.", "mots": [["Més", "更 / 再"], ["a poc a poc", "慢慢地"], ["si us plau", "请"]], "so": "so/c_24c5af105afa.mp3"}, {"t": "D", "zh": "这个用加泰罗尼亚语怎么说？", "ca": "Com es diu això en català?", "mots": [["Com es diu", "怎么说"], ["això", "这个"], ["en català", "用加泰罗尼亚语"]], "so": "so/c_6860a0d99aba.mp3"}, {"t": "E", "zh": "你听得懂吗？", "ca": "M'entens?", "mots": [["M'entens", "你听得懂我吗"]], "resp": "Una mica.", "resp_zh": "一点点。", "resp_mots": [["Una mica", "一点"]], "so": "so/c_d1a92f5f5e6f.mp3", "resp_so": "so/c_c8b7b13f5011.mp3"}], "escena": {"titol": "太快了", "situacio": "Pau说话很快，芸芸听不懂。", "pregunta": {"q": "芸芸请Pau做什么？", "ops": ["说慢一点", "说英语", "别说话"], "ok": 0}, "noves": [{"c": "doncs", "z": "那 / 那么", "so": "so/c_d430cac8f267.mp3"}, {"c": "avui", "z": "今天", "so": "so/c_1a3212d45e3e.mp3"}, {"c": "anem", "z": "我们去", "so": "so/c_46a18b1dae61.mp3"}, {"c": "a", "z": "到 / 在", "so": "so/c_ddf8033717df.mp3"}, {"c": "sopar", "z": "吃晚饭", "so": "so/c_a8dfbf0c8fda.mp3"}, {"c": "un", "z": "一个", "so": "so/c_4a7315dcbafd.mp3"}, {"c": "restaurant", "z": "餐厅", "so": "so/c_876f3b0b28d5.mp3"}, {"c": "bo", "z": "好 / 好吃", "so": "so/c_8f21bbb87249.mp3"}, {"c": "perdona", "z": "不好意思", "so": "so/c_ba4729e77b92.mp3"}, {"c": "ah", "z": "啊", "so": "so/c_b5b84698f0eb.mp3"}, {"c": "d'acord", "z": "好的", "so": "so/c_3e1bef04ef98.mp3"}], "audio": "so/escolta3_60f49600.mp3", "pausat": "so/pauses3_dfc5f3e5.mp3", "linies": [{"qui": "H", "ca": "Doncs avui anem a sopar a un restaurant molt bo.", "zh": "那今天我们去一家很好的餐厅吃晚饭。", "mots": [["Doncs", "那 / 那么"], ["avui", "今天"], ["anem", "我们去"], ["a", "到 / 在"], ["sopar", "吃晚饭"], ["a", "到 / 在"], ["un", "一个"], ["restaurant", "餐厅"], ["molt", "很"], ["bo", "好 / 好吃"]], "n": [0.0, 4.52], "p": [0.0, 7.02]}, {"qui": "D", "ca": "Perdona, no ho entenc.", "zh": "不好意思，我听不懂。", "mots": [["Perdona", "不好意思"], ["no", "不"], ["ho", "这个 / 它"], ["entenc", "我懂"]], "n": [4.97, 8.37], "p": [8.22, 13.79]}, {"qui": "H", "ca": "M'entens?", "zh": "你听得懂吗？", "mots": [["M'entens", "你听得懂我吗"]], "n": [8.82, 11.06], "p": [14.99, 17.24]}, {"qui": "D", "ca": "Una mica. Més a poc a poc, si us plau.", "zh": "一点点。请慢一点。", "mots": [["Una mica", "一点"], ["Més", "更 / 再"], ["a poc a poc", "慢慢地"], ["si us plau", "请"]], "n": [11.51, 17.0], "p": [18.44, 29.98]}, {"qui": "H", "ca": "Avui. Sopar. Restaurant.", "zh": "今天。吃晚饭。餐厅。", "mots": [["Avui", "今天"], ["Sopar", "吃晚饭"], ["Restaurant", "餐厅"]], "n": [17.45, 23.03], "p": [31.18, 39.49]}, {"qui": "D", "ca": "Ah! D'acord!", "zh": "啊！好的！", "mots": [["Ah", "啊"], ["D'acord", "好的"]], "n": [23.48, 26.95], "p": [40.69, 45.88]}]}, "historia": {"titol": "Massa ràpid", "audio": "so/historia3_a07bb31e.mp3", "frases": [{"par": true, "ca": "En Pau parla molt.", "zh": "Pau话很多。", "t": [0.0, 2.82], "mots": [["En", "（男名前的冠词）", 0], ["Pau", "Pau", 0], ["parla", "说话", 0], ["molt", "很", 0], ["."]]}, {"par": false, "ca": "I parla molt ràpid.", "zh": "而且说得很快。", "t": [3.32, 6.76], "mots": [["I", "和 / 那", 0], ["parla", "说话", 0], ["molt", "很", 0], ["ràpid", "快", 0], ["."]]}, {"par": false, "ca": "La Yunyun no ho entén.", "zh": "芸芸听不懂。", "t": [7.26, 10.52], "mots": [["La", "（冠词）", 0], ["Yunyun", "芸芸", 0], ["no", "不", 0], ["ho", "这个 / 它", 0], ["entén", "懂", 1], ["."]]}, {"par": false, "ca": "«Més a poc a poc, si us plau!»", "zh": "“请慢一点！”", "t": [11.02, 15.04], "mots": [["«"], ["Més", "更 / 再", 0], ["a poc a poc", "慢慢地", 0], [","], ["si us plau", "请", 0], ["!»"]]}, {"par": false, "ca": "En Pau riu.", "zh": "Pau笑了。", "t": [15.54, 17.97], "mots": [["En", "（男名前的冠词）", 0], ["Pau", "Pau", 0], ["riu", "笑", 1], ["."]]}, {"par": false, "ca": "Ara parla a poc a poc.", "zh": "现在他说得慢了。", "t": [18.47, 21.75], "mots": [["Ara", "现在", 1], ["parla", "说话", 0], ["a poc a poc", "慢慢地", 0], ["."]]}, {"par": false, "ca": "Però només dos minuts.", "zh": "不过只慢了两分钟。", "t": [22.25, 25.62], "mots": [["Però", "但是", 1], ["només", "只", 1], ["dos", "两个", 1], ["minuts", "分钟", 1], ["."]]}], "noves": [{"c": "entén", "z": "懂", "so": "so/c_257dcc33f303.mp3"}, {"c": "riu", "z": "笑", "so": "so/c_919c1f7e3d5a.mp3"}, {"c": "ara", "z": "现在", "so": "so/c_bea2d15055c0.mp3"}, {"c": "però", "z": "但是", "so": "so/c_b31aa595b4d9.mp3"}, {"c": "només", "z": "只", "so": "so/c_28cc68ce5c5e.mp3"}, {"c": "dos", "z": "两个", "so": "so/c_5f9914fb4a14.mp3"}, {"c": "minuts", "z": "分钟", "so": "so/c_b5433e14c8c1.mp3"}]}}, {"n": 4, "tema": "要不要", "frases": [{"t": "E", "zh": "你要咖啡吗？", "ca": "Vols un cafè?", "mots": [["Vols", "你想要"], ["un", "一个"], ["cafè", "咖啡 / 咖啡馆"]], "resp": "Sí, si us plau.", "resp_zh": "要，谢谢。", "resp_mots": [["Sí", "是 / 好"], ["si us plau", "请"]], "so": "so/c_0e6feb521b45.mp3", "resp_so": "so/c_3525a53cf573.mp3"}, {"t": "D", "zh": "不用了，谢谢。", "ca": "No, gràcies.", "mots": [["No", "不"], ["gràcies", "谢谢"]], "so": "so/c_2a6ed341ea9b.mp3"}, {"t": "D", "zh": "好的。", "ca": "D'acord.", "mots": [["D'acord", "好的"]], "so": "so/c_ee14740a129d.mp3"}, {"t": "D", "zh": "当然！", "ca": "I tant!", "mots": [["I tant", "当然"]], "so": "so/c_ba7d74b30cb4.mp3"}], "escena": {"titol": "在Pau家", "situacio": "下午，芸芸和Martí在Pau家。", "pregunta": {"q": "芸芸最后要了什么？", "ops": ["啤酒", "咖啡", "水"], "ok": 0}, "noves": [{"c": "una", "z": "一个", "so": "so/c_aff4a70e389f.mp3"}, {"c": "cervesa", "z": "啤酒", "so": "so/c_b0c1ab1019f0.mp3"}, {"c": "aquí tens", "z": "给你", "so": "so/c_46401e4ed35e.mp3"}], "audio": "so/escolta4_b0a7266d.mp3", "pausat": "so/pauses4_9f255815.mp3", "linies": [{"qui": "H", "ca": "Vols un cafè?", "zh": "你要咖啡吗？", "mots": [["Vols", "你想要"], ["un", "一个"], ["cafè", "咖啡 / 咖啡馆"]], "n": [0.0, 2.56], "p": [0.0, 2.56]}, {"qui": "D", "ca": "No, gràcies.", "zh": "不用了，谢谢。", "mots": [["No", "不"], ["gràcies", "谢谢"]], "n": [3.01, 6.02], "p": [3.76, 8.97]}, {"qui": "H", "ca": "Una cervesa?", "zh": "来瓶啤酒？", "mots": [["Una", "一个"], ["cervesa", "啤酒"]], "n": [6.47, 8.86], "p": [10.17, 12.56]}, {"qui": "D", "ca": "I tant!", "zh": "当然！", "mots": [["I tant", "当然"]], "n": [9.31, 11.48], "p": [13.76, 15.93]}, {"qui": "H", "ca": "D'acord. Aquí tens.", "zh": "好。给你。", "mots": [["D'acord", "好的"], ["Aquí tens", "给你"]], "n": [11.93, 15.9], "p": [17.13, 22.4]}, {"qui": "D", "ca": "Gràcies!", "zh": "谢谢！", "mots": [["Gràcies", "谢谢"]], "n": [16.35, 18.59], "p": [23.6, 25.84]}]}, "historia": {"titol": "Cafè o cervesa", "audio": "so/historia4_fd768176.mp3", "frases": [{"par": true, "ca": "Són les cinc de la tarda.", "zh": "下午五点了。", "t": [0.0, 3.2], "mots": [["Són", "是（复数）/ 点了", 1], ["les", "（冠词，复数）", 0], ["cinc", "五", 1], ["de la tarda", "下午", 1], ["."]]}, {"par": false, "ca": "En Pau fa cafè.", "zh": "Pau在煮咖啡。", "t": [3.7, 6.4], "mots": [["En", "（男名前的冠词）", 0], ["Pau", "Pau", 0], ["fa", "做", 1], ["cafè", "咖啡 / 咖啡馆", 0], ["."]]}, {"par": false, "ca": "«Vols un cafè, Yunyun?»", "zh": "“芸芸，你要咖啡吗？”", "t": [6.9, 10.49], "mots": [["«"], ["Vols", "你想要", 0], ["un", "一个", 0], ["cafè", "咖啡 / 咖啡馆", 0], [","], ["Yunyun", "芸芸", 0], ["?»"]]}, {"par": false, "ca": "«No, gràcies.»", "zh": "“不用了，谢谢。”", "t": [10.99, 14.24], "mots": [["«"], ["No", "不", 0], [","], ["gràcies", "谢谢", 0], [".»"]]}, {"par": false, "ca": "En Martí obre una cervesa.", "zh": "Martí开了一瓶啤酒。", "t": [14.74, 18.36], "mots": [["En", "（男名前的冠词）", 0], ["Martí", "Martí", 0], ["obre", "打开", 1], ["una", "一个", 0], ["cervesa", "啤酒", 0], ["."]]}, {"par": false, "ca": "«I una cervesa?»", "zh": "“那啤酒呢？”", "t": [18.86, 21.68], "mots": [["«"], ["I", "和 / 那", 0], ["una", "一个", 0], ["cervesa", "啤酒", 0], ["?»"]]}, {"par": false, "ca": "«I tant!»", "zh": "“当然要！”", "t": [22.18, 24.42], "mots": [["«"], ["I tant", "当然", 0], ["!»"]]}], "noves": [{"c": "són", "z": "是（复数）/ 点了", "so": "so/c_9ce5da09c7e7.mp3"}, {"c": "cinc", "z": "五", "so": "so/c_1d1a03124c02.mp3"}, {"c": "de la tarda", "z": "下午", "so": "so/c_ce4dc9d6fb60.mp3"}, {"c": "fa", "z": "做", "so": "so/c_62b84ce1ab25.mp3"}, {"c": "obre", "z": "打开", "so": "so/c_a25fcef1ff7b.mp3"}]}}, {"n": 5, "tema": "在咖啡馆", "frases": [{"t": "D", "zh": "请给我一杯拿铁。", "ca": "Un cafè amb llet, si us plau.", "mots": [["Un", "一个"], ["cafè amb llet", "拿铁（咖啡加奶）"], ["si us plau", "请"]], "so": "so/c_8ac167d79945.mp3"}, {"t": "E", "zh": "还要别的吗？", "ca": "Alguna cosa més?", "mots": [["Alguna cosa més", "还要别的"]], "resp": "No, ja està.", "resp_zh": "不用了，就这些。", "resp_mots": [["No", "不"], ["ja està", "就这些"]], "so": "so/c_a8d12d6b48a0.mp3", "resp_so": "so/c_e38a55e2cf46.mp3"}, {"t": "D", "zh": "多少钱？", "ca": "Quant és?", "mots": [["Quant", "多少"], ["és", "是"]], "so": "so/c_2a87aa2b3e57.mp3"}, {"t": "D", "zh": "可以刷卡吗？", "ca": "Puc pagar amb targeta?", "mots": [["Puc", "我可以"], ["pagar", "付钱"], ["amb", "和 / 跟"], ["targeta", "卡"]], "so": "so/c_a98ca580e49e.mp3"}], "escena": {"titol": "点咖啡", "situacio": "早上，芸芸在街角的小咖啡馆。", "pregunta": {"q": "芸芸点了什么？", "ops": ["拿铁和牛角包", "一瓶啤酒", "两杯咖啡"], "ok": 0}, "noves": [{"c": "què", "z": "什么", "so": "so/c_1f1109a05e2a.mp3"}, {"c": "croissant", "z": "牛角包", "so": "so/c_a4a1e2256ba2.mp3"}, {"c": "molt bé", "z": "很好", "so": "so/c_f990c7213378.mp3"}, {"c": "quatre", "z": "四", "so": "so/c_eccdbd795792.mp3"}, {"c": "euros", "z": "欧元", "so": "so/c_9f90a3fdbc91.mp3"}, {"c": "és clar", "z": "当然", "so": "so/c_0ed825fd33ae.mp3"}], "audio": "so/escolta5_9f3c3f1a.mp3", "pausat": "so/pauses5_78acc288.mp3", "linies": [{"qui": "H", "ca": "Bon dia! Què vols?", "zh": "早上好！你要什么？", "mots": [["Bon dia", "早上好"], ["Què", "什么"], ["vols", "你想要"]], "n": [0.0, 3.8], "p": [0.0, 5.14]}, {"qui": "D", "ca": "Un cafè amb llet, si us plau.", "zh": "请给我一杯拿铁。", "mots": [["Un", "一个"], ["cafè amb llet", "拿铁（咖啡加奶）"], ["si us plau", "请"]], "n": [4.25, 7.99], "p": [6.34, 12.35]}, {"qui": "H", "ca": "Alguna cosa més?", "zh": "还要别的吗？", "mots": [["Alguna cosa més", "还要别的"]], "n": [8.44, 11.21], "p": [13.55, 16.32]}, {"qui": "D", "ca": "Un croissant.", "zh": "一个牛角包。", "mots": [["Un", "一个"], ["croissant", "牛角包"]], "n": [11.66, 14.05], "p": [17.52, 19.91]}, {"qui": "H", "ca": "Molt bé.", "zh": "好的。", "mots": [["Molt bé", "很好"]], "n": [14.5, 16.67], "p": [21.11, 23.28]}, {"qui": "D", "ca": "Quant és?", "zh": "多少钱？", "mots": [["Quant", "多少"], ["és", "是"]], "n": [17.12, 19.29], "p": [24.48, 26.66]}, {"qui": "H", "ca": "Quatre euros.", "zh": "四欧元。", "mots": [["Quatre", "四"], ["euros", "欧元"]], "n": [19.74, 22.18], "p": [27.86, 30.29]}, {"qui": "D", "ca": "Puc pagar amb targeta?", "zh": "可以刷卡吗？", "mots": [["Puc", "我可以"], ["pagar", "付钱"], ["amb", "和 / 跟"], ["targeta", "卡"]], "n": [22.63, 25.73], "p": [31.49, 34.6]}, {"qui": "H", "ca": "Sí, és clar.", "zh": "当然可以。", "mots": [["Sí", "是 / 好"], ["és clar", "当然"]], "n": [26.18, 28.81], "p": [35.8, 40.94]}]}, "historia": {"titol": "El cafè del matí", "audio": "so/historia5_40bdcacf.mp3", "frases": [{"par": true, "ca": "Cada matí, la Yunyun va al mateix bar.", "zh": "每天早上，芸芸都去同一家咖啡馆。", "t": [0.0, 4.36], "mots": [["Cada", "每", 1], ["matí", "早上", 0], [","], ["la", "（冠词）", 0], ["Yunyun", "芸芸", 0], ["va", "去", 1], ["al", "在 / 到", 0], ["mateix", "同一个", 1], ["bar", "酒吧 / 咖啡馆", 1], ["."]]}, {"par": false, "ca": "Demana un cafè amb llet.", "zh": "她点一杯拿铁。", "t": [4.86, 8.3], "mots": [["Demana", "点（菜）/ 要", 1], ["un", "一个", 0], ["cafè amb llet", "拿铁（咖啡加奶）", 0], ["."]]}, {"par": false, "ca": "El cambrer ja la coneix.", "zh": "服务员已经认识她了。", "t": [8.8, 12.03], "mots": [["El", "（冠词）", 0], ["cambrer", "服务员", 1], ["ja", "已经 / 马上", 1], ["la", "（冠词）", 0], ["coneix", "认识", 1], ["."]]}, {"par": false, "ca": "«Un cafè amb llet?»", "zh": "“拿铁？”", "t": [12.53, 15.4], "mots": [["«"], ["Un", "一个", 0], ["cafè amb llet", "拿铁（咖啡加奶）", 0], ["?»"]]}, {"par": false, "ca": "«Sí, i un croissant.»", "zh": "“对，再要一个牛角包。”", "t": [15.9, 19.2], "mots": [["«"], ["Sí", "是 / 好", 0], [","], ["i", "和 / 那", 0], ["un", "一个", 0], ["croissant", "牛角包", 0], [".»"]]}, {"par": false, "ca": "Quatre euros. Paga amb el mòbil.", "zh": "四欧元。她用手机付。", "t": [19.7, 24.77], "mots": [["Quatre", "四", 0], ["euros", "欧元", 0], ["."], ["Paga", "付钱", 1], ["amb", "和 / 跟", 0], ["el", "（冠词）", 0], ["mòbil", "手机", 1], ["."]]}], "noves": [{"c": "cada", "z": "每", "so": "so/c_b55f4e4b0528.mp3"}, {"c": "va", "z": "去", "so": "so/c_4e262e9d641a.mp3"}, {"c": "mateix", "z": "同一个", "so": "so/c_914483741fa6.mp3"}, {"c": "bar", "z": "酒吧 / 咖啡馆", "so": "so/c_8fef82ccd9f2.mp3"}, {"c": "demana", "z": "点（菜）/ 要", "so": "so/c_1aca2861dffd.mp3"}, {"c": "cambrer", "z": "服务员", "so": "so/c_890a10a1fee5.mp3"}, {"c": "ja", "z": "已经 / 马上", "so": "so/c_89f6fd3385fd.mp3"}, {"c": "coneix", "z": "认识", "so": "so/c_38767b22429a.mp3"}, {"c": "paga", "z": "付钱", "so": "so/c_0704d410e756.mp3"}, {"c": "mòbil", "z": "手机", "so": "so/c_f7c8d9ae58de.mp3"}]}}, {"n": 6, "tema": "吃饭", "frases": [{"t": "D", "zh": "我饿了。", "ca": "Tinc gana.", "mots": [["Tinc", "我有"], ["gana", "饿"]], "so": "so/c_797d263dd8fe.mp3"}, {"t": "E", "zh": "好吃吗？（你喜欢吗？）", "ca": "T'agrada?", "mots": [["T'agrada", "你喜欢"]], "resp": "Sí, està boníssim.", "resp_zh": "嗯，太好吃了。", "resp_mots": [["Sí", "是 / 好"], ["està", "（它）是"], ["boníssim", "太好吃了"]], "so": "so/c_753400aad671.mp3", "resp_so": "so/c_f57f96db710f.mp3"}, {"t": "D", "zh": "这是什么？", "ca": "Què és això?", "mots": [["Què", "什么"], ["és", "是"], ["això", "这个"]], "so": "so/c_343835f49f33.mp3"}, {"t": "D", "zh": "辣吗？", "ca": "Pica?", "mots": [["Pica", "辣"]], "so": "so/c_753a637647c4.mp3"}], "escena": {"titol": "吃tapas", "situacio": "晚上，芸芸、Martí和Pau在吃tapas。", "pregunta": {"q": "芸芸觉得patates braves怎么样？", "ops": ["好吃，一点都不辣", "太辣了", "不好吃"], "ok": 0}, "noves": [{"c": "mira", "z": "看", "so": "so/c_5d8e6151c2c0.mp3"}, {"c": "patates braves", "z": "辣酱土豆", "so": "so/c_3ca0f6033d9b.mp3"}, {"c": "mmm", "z": "嗯", "so": "so/c_a4ba7648d00e.mp3"}, {"c": "gens", "z": "一点也（不）", "so": "so/c_4c3384e79f96.mp3"}], "audio": "so/escolta6_e993a04a.mp3", "pausat": "so/pauses6_0c79dd49.mp3", "linies": [{"qui": "D", "ca": "Tinc gana!", "zh": "我饿了！", "mots": [["Tinc", "我有"], ["gana", "饿"]], "n": [0.0, 2.22], "p": [0.0, 2.22]}, {"qui": "H", "ca": "Mira, patates braves.", "zh": "你看，辣酱土豆。", "mots": [["Mira", "看"], ["patates braves", "辣酱土豆"]], "n": [2.67, 5.97], "p": [3.42, 9.0]}, {"qui": "D", "ca": "Què és això? Pica?", "zh": "这是什么？辣吗？", "mots": [["Què", "什么"], ["és", "是"], ["això", "这个"], ["Pica", "辣"]], "n": [6.42, 10.3], "p": [10.2, 15.56]}, {"qui": "H", "ca": "Una mica.", "zh": "有一点。", "mots": [["Una mica", "一点"]], "n": [10.75, 12.92], "p": [16.76, 18.93]}, {"qui": "D", "ca": "Mmm... No pica gens!", "zh": "嗯……一点都不辣！", "mots": [["Mmm", "嗯"], ["No", "不"], ["pica", "辣"], ["gens", "一点也（不）"]], "n": [13.37, 18.47], "p": [20.13, 26.5]}, {"qui": "H", "ca": "T'agrada?", "zh": "好吃吗？", "mots": [["T'agrada", "你喜欢"]], "n": [18.92, 21.09], "p": [27.7, 29.87]}, {"qui": "D", "ca": "Sí, està boníssim.", "zh": "嗯，太好吃了。", "mots": [["Sí", "是 / 好"], ["està", "（它）是"], ["boníssim", "太好吃了"]], "n": [21.54, 24.91], "p": [31.07, 36.67]}]}, "historia": {"titol": "Les braves", "audio": "so/historia6_1e14bd3c.mp3", "frases": [{"par": true, "ca": "En Pau diu que les braves piquen molt.", "zh": "Pau说辣酱土豆很辣。", "t": [0.0, 3.92], "mots": [["En", "（男名前的冠词）", 0], ["Pau", "Pau", 0], ["diu", "说", 1], ["que", "让 / 那", 1], ["les", "（冠词，复数）", 0], ["braves", "辣酱土豆", 1], ["piquen", "辣（复数）", 1], ["molt", "很", 0], ["."]]}, {"par": false, "ca": "La Yunyun en menja una.", "zh": "芸芸吃了一块。", "t": [4.42, 7.82], "mots": [["La", "（冠词）", 0], ["Yunyun", "芸芸", 0], ["en", "（男名前的冠词）", 0], ["menja", "吃", 1], ["una", "一个", 0], ["."]]}, {"par": false, "ca": "I una altra.", "zh": "又吃了一块。", "t": [8.32, 10.8], "mots": [["I", "和 / 那", 0], ["una", "一个", 0], ["altra", "另一个", 1], ["."]]}, {"par": false, "ca": "«Pica?»", "zh": "“辣吗？”", "t": [11.3, 13.48], "mots": [["«"], ["Pica", "辣", 0], ["?»"]]}, {"par": false, "ca": "«No, gens.»", "zh": "“不辣，一点都不辣。”", "t": [13.98, 16.92], "mots": [["«"], ["No", "不", 0], [","], ["gens", "一点也（不）", 0], [".»"]]}, {"par": false, "ca": "En Pau en menja una i beu aigua.", "zh": "Pau吃了一块，赶紧喝水。", "t": [17.42, 21.6], "mots": [["En", "（男名前的冠词）", 0], ["Pau", "Pau", 0], ["en", "（男名前的冠词）", 0], ["menja", "吃", 1], ["una", "一个", 0], ["i", "和 / 那", 0], ["beu", "喝", 1], ["aigua", "水", 1], ["."]]}], "noves": [{"c": "diu", "z": "说", "so": "so/c_e70198a1fec8.mp3"}, {"c": "que", "z": "让 / 那", "so": "so/c_ef47ae33b15f.mp3"}, {"c": "braves", "z": "辣酱土豆", "so": "so/c_3d5624667379.mp3"}, {"c": "piquen", "z": "辣（复数）", "so": "so/c_e665c0e78df2.mp3"}, {"c": "menja", "z": "吃", "so": "so/c_61a57187d67f.mp3"}, {"c": "altra", "z": "另一个", "so": "so/c_b04ab37b6fae.mp3"}, {"c": "beu", "z": "喝", "so": "so/c_a5b07e835df3.mp3"}, {"c": "aigua", "z": "水", "so": "so/c_67d2201b1d49.mp3"}]}}, {"n": 7, "tema": "感觉", "frases": [{"t": "D", "zh": "我累了。", "ca": "Estic cansada.", "mots": [["Estic", "我（现在）"], ["cansada", "累（女）"]], "so": "so/c_e1338b0d6427.mp3"}, {"t": "D", "zh": "我困了。", "ca": "Tinc son.", "mots": [["Tinc", "我有"], ["son", "困"]], "so": "so/c_73b268949447.mp3"}, {"t": "E", "zh": "你还好吗？", "ca": "Estàs bé?", "mots": [["Estàs", "你（现在）"], ["bé", "好"]], "resp": "Sí, no et preocupis.", "resp_zh": "嗯，别担心。", "resp_mots": [["Sí", "是 / 好"], ["no et preocupis", "别担心"]], "so": "so/c_32c1c608fcea.mp3", "resp_so": "so/c_09b69a32eb05.mp3"}, {"t": "D", "zh": "我冷。", "ca": "Tinc fred.", "mots": [["Tinc", "我有"], ["fred", "冷"]], "so": "so/c_ef719e16a01f.mp3"}], "escena": {"titol": "回家的路上", "situacio": "晚上十一点，芸芸和Martí走在街上。", "pregunta": {"q": "芸芸怎么了？", "ops": ["她又累又困", "她饿了", "她生气了"], "ok": 0}, "noves": [{"c": "tens", "z": "你有", "so": "so/c_b5c18fdc312b.mp3"}, {"c": "onze", "z": "十一", "so": "so/c_dda2da156b3b.mp3"}, {"c": "a casa", "z": "回家 / 在家", "so": "so/c_8e408569586a.mp3"}], "audio": "so/escolta7_13442996.mp3", "pausat": "so/pauses7_96519835.mp3", "linies": [{"qui": "H", "ca": "Estàs bé?", "zh": "你还好吗？", "mots": [["Estàs", "你（现在）"], ["bé", "好"]], "n": [0.0, 2.32], "p": [0.0, 2.32]}, {"qui": "D", "ca": "Sí, no et preocupis. Estic cansada.", "zh": "嗯，别担心。我累了。", "mots": [["Sí", "是 / 好"], ["no et preocupis", "别担心"], ["Estic", "我（现在）"], ["cansada", "累（女）"]], "n": [2.77, 8.35], "p": [3.52, 12.83]}, {"qui": "H", "ca": "Tens fred?", "zh": "你冷吗？", "mots": [["Tens", "你有"], ["fred", "冷"]], "n": [8.8, 10.97], "p": [14.03, 16.2]}, {"qui": "D", "ca": "No. Tinc son.", "zh": "不冷。我困了。", "mots": [["No", "不"], ["Tinc", "我有"], ["son", "困"]], "n": [11.42, 14.98], "p": [17.4, 22.57]}, {"qui": "H", "ca": "Són les onze. Anem a casa?", "zh": "十一点了。我们回家吧？", "mots": [["Són", "是（复数）/ 点了"], ["les", "（冠词，复数）"], ["onze", "十一"], ["Anem", "我们去"], ["a casa", "回家 / 在家"]], "n": [15.43, 20.08], "p": [23.77, 29.59]}, {"qui": "D", "ca": "Sí, si us plau.", "zh": "好，回吧。", "mots": [["Sí", "是 / 好"], ["si us plau", "请"]], "n": [20.53, 23.35], "p": [30.79, 36.12]}]}, "historia": {"titol": "Les onze", "audio": "so/historia7_b04fad8f.mp3", "frases": [{"par": true, "ca": "Són les onze de la nit.", "zh": "晚上十一点了。", "t": [0.0, 3.25], "mots": [["Són", "是（复数）/ 点了", 0], ["les", "（冠词，复数）", 0], ["onze", "十一", 0], ["de la nit", "晚上", 1], ["."]]}, {"par": false, "ca": "A Barcelona, la gent encara sopa.", "zh": "在巴塞罗那，大家还在吃晚饭。", "t": [3.75, 7.92], "mots": [["A", "到 / 在", 0], ["Barcelona", "巴塞罗那", 0], [","], ["la", "（冠词）", 0], ["gent", "人们", 1], ["encara", "还", 1], ["sopa", "吃晚饭", 1], ["."]]}, {"par": false, "ca": "La Yunyun té son.", "zh": "芸芸困了。", "t": [8.42, 11.33], "mots": [["La", "（冠词）", 0], ["Yunyun", "芸芸", 0], ["té", "有 / 给你", 1], ["son", "困", 0], ["."]]}, {"par": false, "ca": "«Estàs bé?»", "zh": "“你还好吗？”", "t": [11.83, 14.15], "mots": [["«"], ["Estàs", "你（现在）", 0], ["bé", "好", 0], ["?»"]]}, {"par": false, "ca": "«Sí, però sopeu molt tard!»", "zh": "“还好，不过你们吃饭也太晚了吧！”", "t": [14.65, 18.5], "mots": [["«"], ["Sí", "是 / 好", 0], [","], ["però", "但是", 0], ["sopeu", "你们吃晚饭", 1], ["molt", "很", 0], ["tard", "晚", 1], ["!»"]]}, {"par": false, "ca": "En Martí riu.", "zh": "Martí笑了。", "t": [19.0, 21.6], "mots": [["En", "（男名前的冠词）", 0], ["Martí", "Martí", 0], ["riu", "笑", 0], ["."]]}], "noves": [{"c": "de la nit", "z": "晚上", "so": "so/c_64038eb61417.mp3"}, {"c": "gent", "z": "人们", "so": "so/c_8b224aec1f05.mp3"}, {"c": "encara", "z": "还", "so": "so/c_039127b2db4a.mp3"}, {"c": "sopa", "z": "吃晚饭", "so": "so/c_f06c0b6fb704.mp3"}, {"c": "té", "z": "有 / 给你", "so": "so/c_771755b531a2.mp3"}, {"c": "sopeu", "z": "你们吃晚饭", "so": "so/c_f316871b9bb1.mp3"}, {"c": "tard", "z": "晚", "so": "so/c_884f58ceeca0.mp3"}]}}]}, {"num": 2, "titol": "第二周：出门", "dies": [{"n": 8, "tema": "约时间", "frases": [{"t": "E", "zh": "你今天干什么？", "ca": "Què fas avui?", "mots": [["Què", "什么"], ["fas", "你做"], ["avui", "今天"]], "resp": "Res, i tu?", "resp_zh": "没什么事，你呢？", "resp_mots": [["Res", "什么也（没）"], ["i", "和 / 那"], ["tu", "你"]], "so": "so/c_02f457dc0f77.mp3", "resp_so": "so/c_a887db791be0.mp3"}, {"t": "D", "zh": "见个面？", "ca": "Quedem?", "mots": [["Quedem", "我们见面"]], "so": "so/c_3ee8581ea156.mp3"}, {"t": "D", "zh": "几点？", "ca": "A quina hora?", "mots": [["A", "到 / 在"], ["quina", "哪个 / 多么"], ["hora", "点钟 / 时间"]], "so": "so/c_847fba18d41a.mp3"}, {"t": "D", "zh": "我可以。（时间合适）", "ca": "Em va bé.", "mots": [["Em va bé", "我可以（时间合适）"]], "so": "so/c_c8d60756418b.mp3"}], "escena": {"titol": "打电话", "situacio": "星期六，Pau给芸芸打电话。", "pregunta": {"q": "他们几点见面？", "ops": ["七点", "五点", "十点"], "ok": 0}, "noves": [{"c": "fer una cervesa", "z": "喝杯啤酒", "so": "so/c_003dc22129f5.mp3"}, {"c": "a les set", "z": "七点", "so": "so/c_af339b192863.mp3"}, {"c": "fins després", "z": "待会儿见", "so": "so/c_34f94f5f98a4.mp3"}], "audio": "so/escolta8_2c5a48fd.mp3", "pausat": "so/pauses8_e5591b00.mp3", "linies": [{"qui": "H", "ca": "Hola, Yunyun! Què fas avui?", "zh": "喂，芸芸！你今天干什么？", "mots": [["Hola", "你好"], ["Yunyun", "芸芸"], ["Què", "什么"], ["fas", "你做"], ["avui", "今天"]], "n": [0.0, 4.86], "p": [0.0, 8.26]}, {"qui": "D", "ca": "Res, i tu?", "zh": "没什么事，你呢？", "mots": [["Res", "什么也（没）"], ["i", "和 / 那"], ["tu", "你"]], "n": [5.31, 7.94], "p": [9.46, 14.6]}, {"qui": "H", "ca": "Anem a fer una cervesa? Quedem?", "zh": "去喝杯啤酒？见个面？", "mots": [["Anem", "我们去"], ["a", "到 / 在"], ["fer una cervesa", "喝杯啤酒"], ["Quedem", "我们见面"]], "n": [8.39, 13.2], "p": [15.8, 24.47]}, {"qui": "D", "ca": "I tant! A quina hora?", "zh": "好啊！几点？", "mots": [["I tant", "当然"], ["A", "到 / 在"], ["quina", "哪个 / 多么"], ["hora", "点钟 / 时间"]], "n": [13.65, 17.6], "p": [25.67, 31.01]}, {"qui": "H", "ca": "A les set?", "zh": "七点？", "mots": [["A les set", "七点"]], "n": [18.05, 20.27], "p": [32.21, 34.43]}, {"qui": "D", "ca": "Em va bé. Fins després!", "zh": "可以。待会儿见！", "mots": [["Em va bé", "我可以（时间合适）"], ["Fins després", "待会儿见"]], "n": [20.72, 25.05], "p": [35.63, 41.2]}]}, "historia": {"titol": "El pla", "audio": "so/historia8_0a07fcdf.mp3", "frases": [{"par": true, "ca": "És dissabte.", "zh": "今天是星期六。", "t": [0.0, 2.48], "mots": [["És", "是", 0], ["dissabte", "星期六", 1], ["."]]}, {"par": false, "ca": "La Yunyun no fa res.", "zh": "芸芸没什么事。", "t": [2.98, 6.19], "mots": [["La", "（冠词）", 0], ["Yunyun", "芸芸", 0], ["no", "不", 0], ["fa", "做", 0], ["res", "什么也（没）", 0], ["."]]}, {"par": false, "ca": "En Pau li truca.", "zh": "Pau给她打电话。", "t": [6.69, 9.44], "mots": [["En", "（男名前的冠词）", 0], ["Pau", "Pau", 0], ["li", "（对）他 / 她", 1], ["truca", "打电话", 1], ["."]]}, {"par": false, "ca": "«Quedem a les set?»", "zh": "“七点见？”", "t": [9.94, 12.68], "mots": [["«"], ["Quedem", "我们见面", 0], ["a les set", "七点", 0], ["?»"]]}, {"par": false, "ca": "«Em va bé.»", "zh": "“可以。”", "t": [13.18, 15.57], "mots": [["«"], ["Em va bé", "我可以（时间合适）", 0], [".»"]]}, {"par": false, "ca": "A les set, la Yunyun ja hi és.", "zh": "七点，芸芸已经到了。", "t": [16.07, 20.02], "mots": [["A les set", "七点", 0], [","], ["la", "（冠词）", 0], ["Yunyun", "芸芸", 0], ["ja", "已经 / 马上", 0], ["hi", "那里 / 有", 1], ["és", "是", 0], ["."]]}, {"par": false, "ca": "En Pau arriba a les set i mitja.", "zh": "Pau七点半才到。", "t": [20.52, 24.32], "mots": [["En", "（男名前的冠词）", 0], ["Pau", "Pau", 0], ["arriba", "到 / 来了", 0], ["a les set", "七点", 0], ["i mitja", "半", 1], ["."]]}], "noves": [{"c": "dissabte", "z": "星期六", "so": "so/c_8ac1d1cc25f0.mp3"}, {"c": "li", "z": "（对）他 / 她", "so": "so/c_2892f7ffcaad.mp3"}, {"c": "truca", "z": "打电话", "so": "so/c_eab7976565e0.mp3"}, {"c": "hi", "z": "那里 / 有", "so": "so/c_9e9be8047dd3.mp3"}, {"c": "i mitja", "z": "半", "so": "so/c_dfc69e2844fd.mp3"}]}}, {"n": 9, "tema": "等人", "frases": [{"t": "D", "zh": "你在哪儿？", "ca": "On ets?", "mots": [["On", "哪里"], ["ets", "你是"]], "so": "so/c_ef4bec35c488.mp3"}, {"t": "D", "zh": "我马上到！", "ca": "Ja arribo!", "mots": [["Ja arribo", "我马上到"]], "so": "so/c_8bb961240a8d.mp3"}, {"t": "D", "zh": "等等我！", "ca": "Espera'm!", "mots": [["Espera'm", "等等我"]], "so": "so/c_a205d366176c.mp3"}, {"t": "E", "zh": "我要迟到了，不好意思。", "ca": "Arribo tard, perdona.", "mots": [["Arribo", "我到"], ["tard", "晚"], ["perdona", "不好意思"]], "resp": "No passa res.", "resp_zh": "没关系。", "resp_mots": [["No passa res", "没关系"]], "so": "so/c_f1cc6e6c0649.mp3", "resp_so": "so/c_14a95d33475c.mp3"}], "escena": {"titol": "语音消息", "situacio": "七点，芸芸在等Pau。她给他发语音。", "pregunta": {"q": "Pau什么时候到？", "ops": ["过十分钟", "现在", "明天"], "ok": 0}, "noves": [{"c": "quant falta", "z": "还要多久", "so": "so/c_27309cbc6d0b.mp3"}, {"c": "deu", "z": "十", "so": "so/c_fbd3b335b6af.mp3"}, {"c": "t'espero", "z": "我等你", "so": "so/c_9e9c9e1f7a7b.mp3"}, {"c": "aquí", "z": "这里", "so": "so/c_3d18dac49200.mp3"}], "audio": "so/escolta9_c7d9b6ef.mp3", "pausat": "so/pauses9_96025923.mp3", "linies": [{"qui": "D", "ca": "Pau, on ets?", "zh": "Pau，你在哪儿？", "mots": [["Pau", "Pau"], ["on", "哪里"], ["ets", "你是"]], "n": [0.0, 2.7], "p": [0.0, 5.14]}, {"qui": "H", "ca": "Ja arribo! Arribo tard, perdona.", "zh": "我马上到！我要迟到了，不好意思。", "mots": [["Ja arribo", "我马上到"], ["Arribo", "我到"], ["tard", "晚"], ["perdona", "不好意思"]], "n": [3.15, 8.15], "p": [6.34, 14.7]}, {"qui": "D", "ca": "No passa res. Quant falta?", "zh": "没关系。还要多久？", "mots": [["No passa res", "没关系"], ["Quant falta", "还要多久"]], "n": [8.6, 13.2], "p": [15.9, 21.69]}, {"qui": "H", "ca": "Deu minuts.", "zh": "十分钟。", "mots": [["Deu", "十"], ["minuts", "分钟"]], "n": [13.65, 16.11], "p": [22.89, 25.35]}, {"qui": "D", "ca": "D'acord. T'espero aquí.", "zh": "好。我在这儿等你。", "mots": [["D'acord", "好的"], ["T'espero", "我等你"], ["aquí", "这里"]], "n": [16.56, 21.01], "p": [26.55, 32.2]}]}, "historia": {"titol": "Deu minuts", "audio": "so/historia9_65eb8a66.mp3", "frases": [{"par": true, "ca": "En Pau sempre diu «ja arribo».", "zh": "Pau总是说“我马上到”。", "t": [0.0, 3.97], "mots": [["En", "（男名前的冠词）", 0], ["Pau", "Pau", 0], ["sempre", "总是", 1], ["diu", "说", 0], ["«"], ["ja arribo", "我马上到", 0], ["»."]]}, {"par": false, "ca": "Però no arriba.", "zh": "但他就是不到。", "t": [4.47, 7.17], "mots": [["Però", "但是", 0], ["no", "不", 0], ["arriba", "到 / 来了", 0], ["."]]}, {"par": false, "ca": "La Yunyun espera deu minuts.", "zh": "芸芸等了十分钟。", "t": [7.67, 11.62], "mots": [["La", "（冠词）", 0], ["Yunyun", "芸芸", 0], ["espera", "等", 1], ["deu", "十", 0], ["minuts", "分钟", 0], ["."]]}, {"par": false, "ca": "I vint minuts.", "zh": "又等了二十分钟。", "t": [12.12, 14.65], "mots": [["I", "和 / 那", 0], ["vint", "二十", 1], ["minuts", "分钟", 0], ["."]]}, {"par": false, "ca": "Ara ella també diu «ja arribo».", "zh": "现在她也会说“我马上到”了。", "t": [15.15, 19.36], "mots": [["Ara", "现在", 0], ["ella", "她", 1], ["també", "也", 1], ["diu", "说", 0], ["«"], ["ja arribo", "我马上到", 0], ["»."]]}, {"par": false, "ca": "I arriba tard.", "zh": "然后也迟到。", "t": [19.86, 22.56], "mots": [["I", "和 / 那", 0], ["arriba", "到 / 来了", 0], ["tard", "晚", 0], ["."]]}], "noves": [{"c": "sempre", "z": "总是", "so": "so/c_1133222c5330.mp3"}, {"c": "espera", "z": "等", "so": "so/c_3402d95ace98.mp3"}, {"c": "vint", "z": "二十", "so": "so/c_9f40e4915144.mp3"}, {"c": "ella", "z": "她", "so": "so/c_b7cf58c95c75.mp3"}, {"c": "també", "z": "也", "so": "so/c_cc838cf6d428.mp3"}]}}, {"n": 10, "tema": "问路", "frases": [{"t": "D", "zh": "地铁站在哪儿？", "ca": "On és el metro?", "mots": [["On", "哪里"], ["és", "是"], ["el", "（冠词）"], ["metro", "地铁"]], "so": "so/c_91062e255237.mp3"}, {"t": "D", "zh": "远吗？", "ca": "És lluny?", "mots": [["És", "是"], ["lluny", "远"]], "so": "so/c_8888a3171db2.mp3"}, {"t": "E", "zh": "走五分钟就到。", "ca": "És a cinc minuts.", "mots": [["És", "是"], ["a", "到 / 在"], ["cinc", "五"], ["minuts", "分钟"]], "resp": "Perfecte, gràcies!", "resp_zh": "好的，谢谢！", "resp_mots": [["Perfecte", "好的 / 完美"], ["gràcies", "谢谢"]], "so": "so/c_8ea88af6e879.mp3", "resp_so": "so/c_a364c12ec112.mp3"}, {"t": "D", "zh": "往这边走吗？", "ca": "Per aquí?", "mots": [["Per", "为了 / 在……里"], ["aquí", "这里"]], "so": "so/c_8711f9cdb82d.mp3"}], "escena": {"titol": "在街上", "situacio": "芸芸在街上找地铁站，问一位先生。", "pregunta": {"q": "地铁站远吗？", "ops": ["不远，走五分钟", "很远", "就在后面"], "ok": 0}, "noves": [{"c": "perdoni", "z": "不好意思（对陌生人）", "so": "so/c_45ce178e5b6f.mp3"}, {"c": "recte", "z": "直走", "so": "so/c_97632295f0b0.mp3"}, {"c": "a la dreta", "z": "在右边", "so": "so/c_2a72f238a3d7.mp3"}], "audio": "so/escolta10_f68dd599.mp3", "pausat": "so/pauses10_432f7e39.mp3", "linies": [{"qui": "D", "ca": "Perdoni, on és el metro?", "zh": "不好意思，请问地铁站在哪儿？", "mots": [["Perdoni", "不好意思（对陌生人）"], ["on", "哪里"], ["és", "是"], ["el", "（冠词）"], ["metro", "地铁"]], "n": [0.0, 3.47], "p": [0.0, 5.6]}, {"qui": "H", "ca": "El metro? Recte i a la dreta.", "zh": "地铁？往前走，然后右转。", "mots": [["El", "（冠词）"], ["metro", "地铁"], ["Recte", "直走"], ["i", "和 / 那"], ["a la dreta", "在右边"]], "n": [3.92, 8.56], "p": [6.8, 15.44]}, {"qui": "D", "ca": "Per aquí?", "zh": "往这边走吗？", "mots": [["Per", "为了 / 在……里"], ["aquí", "这里"]], "n": [9.01, 11.18], "p": [16.64, 18.82]}, {"qui": "H", "ca": "Sí, per aquí.", "zh": "对，往这边。", "mots": [["Sí", "是 / 好"], ["per", "为了 / 在……里"], ["aquí", "这里"]], "n": [11.63, 14.29], "p": [20.02, 25.16]}, {"qui": "D", "ca": "És lluny?", "zh": "远吗？", "mots": [["És", "是"], ["lluny", "远"]], "n": [14.74, 16.91], "p": [26.36, 28.53]}, {"qui": "H", "ca": "No, és a cinc minuts.", "zh": "不远，走五分钟就到。", "mots": [["No", "不"], ["és", "是"], ["a", "到 / 在"], ["cinc", "五"], ["minuts", "分钟"]], "n": [17.36, 20.73], "p": [29.73, 35.52]}, {"qui": "D", "ca": "Perfecte, gràcies!", "zh": "好的，谢谢！", "mots": [["Perfecte", "好的 / 完美"], ["gràcies", "谢谢"]], "n": [21.18, 24.48], "p": [36.72, 42.01]}]}, "historia": {"titol": "Recte i a la dreta", "audio": "so/historia10_939317c5.mp3", "frases": [{"par": true, "ca": "La Yunyun busca el metro.", "zh": "芸芸在找地铁站。", "t": [0.0, 3.49], "mots": [["La", "（冠词）", 0], ["Yunyun", "芸芸", 0], ["busca", "找", 1], ["el", "（冠词）", 0], ["metro", "地铁", 0], ["."]]}, {"par": false, "ca": "Pregunta a un senyor.", "zh": "她问了一位先生。", "t": [3.99, 7.0], "mots": [["Pregunta", "问", 1], ["a", "到 / 在", 0], ["un", "一个", 0], ["senyor", "先生", 1], ["."]]}, {"par": false, "ca": "«Recte i a la dreta.»", "zh": "“往前走，然后右转。”", "t": [7.5, 10.83], "mots": [["«"], ["Recte", "直走", 0], ["i", "和 / 那", 0], ["a la dreta", "在右边", 0], [".»"]]}, {"par": false, "ca": "Va recte. Va a la dreta.", "zh": "她往前走，然后右转。", "t": [11.33, 15.92], "mots": [["Va", "去", 0], ["recte", "直走", 0], ["."], ["Va", "去", 0], ["a la dreta", "在右边", 0], ["."]]}, {"par": false, "ca": "No hi ha metro.", "zh": "没有地铁站。", "t": [16.42, 19.15], "mots": [["No", "不", 0], ["hi", "那里 / 有", 0], ["ha", "（已经）", 1], ["metro", "地铁", 0], ["."]]}, {"par": false, "ca": "Pregunta a una senyora: «Recte i a l'esquerra.»", "zh": "她又问了一位女士：“往前走，然后左转。”", "t": [19.65, 24.84], "mots": [["Pregunta", "问", 1], ["a", "到 / 在", 0], ["una", "一个", 0], ["senyora", "女士", 1], [": «"], ["Recte", "直走", 0], ["i", "和 / 那", 0], ["a l'esquerra", "在左边", 1], [".»"]]}, {"par": false, "ca": "Al final, mira el mòbil.", "zh": "最后，她还是看了手机。", "t": [25.34, 28.88], "mots": [["Al final", "最后", 1], [","], ["mira", "看", 0], ["el", "（冠词）", 0], ["mòbil", "手机", 0], ["."]]}], "noves": [{"c": "busca", "z": "找", "so": "so/c_e0c1fbf70551.mp3"}, {"c": "pregunta", "z": "问", "so": "so/c_5cd69d214ef9.mp3"}, {"c": "senyor", "z": "先生", "so": "so/c_c1624895af8d.mp3"}, {"c": "ha", "z": "（已经）", "so": "so/c_34e5d8f28fff.mp3"}, {"c": "senyora", "z": "女士", "so": "so/c_10b282e93070.mp3"}, {"c": "a l'esquerra", "z": "在左边", "so": "so/c_7d7d7b0d29eb.mp3"}, {"c": "al final", "z": "最后", "so": "so/c_9d2d399ac47a.mp3"}]}}, {"n": 11, "tema": "买东西", "frases": [{"t": "D", "zh": "这个多少钱？", "ca": "Quant costa?", "mots": [["Quant costa", "多少钱"]], "so": "so/c_1f31448deb5d.mp3"}, {"t": "D", "zh": "太贵了。", "ca": "És massa car.", "mots": [["És", "是"], ["massa", "太"], ["car", "贵"]], "so": "so/c_e08eb33d2417.mp3"}, {"t": "D", "zh": "我只是看看，谢谢。", "ca": "Només miro, gràcies.", "mots": [["Només", "只"], ["miro", "我看"], ["gràcies", "谢谢"]], "so": "so/c_13f9ea31202d.mp3"}, {"t": "E", "zh": "要袋子吗？", "ca": "Vols una bossa?", "mots": [["Vols", "你想要"], ["una", "一个"], ["bossa", "袋子"]], "resp": "No, gràcies.", "resp_zh": "不用，谢谢。", "resp_mots": [["No", "不"], ["gràcies", "谢谢"]], "so": "so/c_2057eb8b8b28.mp3", "resp_so": "so/c_2a6ed341ea9b.mp3"}], "escena": {"titol": "水果摊", "situacio": "芸芸在市场的水果摊。", "pregunta": {"q": "芸芸买了什么？", "ops": ["草莓", "什么都没买", "樱桃"], "ok": 0}, "noves": [{"c": "cireres", "z": "樱桃", "so": "so/c_2da294ec41b6.mp3"}, {"c": "vuit", "z": "八", "so": "so/c_2b93121ef04d.mp3"}, {"c": "aquestes", "z": "这些", "so": "so/c_58cc55be445a.mp3"}, {"c": "maduixes", "z": "草莓", "so": "so/c_f4aaaca28654.mp3"}, {"c": "tres", "z": "三", "so": "so/c_13cd16ff72fc.mp3"}], "audio": "so/escolta11_a2b0cc28.mp3", "pausat": "so/pauses11_4b971050.mp3", "linies": [{"qui": "H", "ca": "Hola! Què vols?", "zh": "你好！要什么？", "mots": [["Hola", "你好"], ["Què", "什么"], ["vols", "你想要"]], "n": [0.0, 3.49], "p": [0.0, 5.14]}, {"qui": "D", "ca": "Només miro, gràcies.", "zh": "我只是看看，谢谢。", "mots": [["Només", "只"], ["miro", "我看"], ["gràcies", "谢谢"]], "n": [3.94, 7.65], "p": [6.34, 11.82]}, {"qui": "D", "ca": "Quant costa això?", "zh": "这个多少钱？", "mots": [["Quant costa", "多少钱"], ["això", "这个"]], "n": [8.1, 10.82], "p": [13.02, 15.75]}, {"qui": "H", "ca": "Les cireres? Vuit euros.", "zh": "樱桃？八欧元。", "mots": [["Les", "（冠词，复数）"], ["cireres", "樱桃"], ["Vuit", "八"], ["euros", "欧元"]], "n": [11.27, 15.77], "p": [16.95, 22.64]}, {"qui": "D", "ca": "Vuit? És massa car!", "zh": "八欧？太贵了！", "mots": [["Vuit", "八"], ["És", "是"], ["massa", "太"], ["car", "贵"]], "n": [16.22, 20.34], "p": [23.84, 29.4]}, {"qui": "H", "ca": "I aquestes maduixes? Tres euros.", "zh": "那这些草莓呢？三欧元。", "mots": [["I", "和 / 那"], ["aquestes", "这些"], ["maduixes", "草莓"], ["Tres", "三"], ["euros", "欧元"]], "n": [20.79, 25.82], "p": [30.6, 36.84]}, {"qui": "D", "ca": "D'acord, les maduixes.", "zh": "好，就要草莓。", "mots": [["D'acord", "好的"], ["les", "（冠词，复数）"], ["maduixes", "草莓"]], "n": [26.27, 29.9], "p": [38.04, 43.72]}, {"qui": "H", "ca": "Vols una bossa?", "zh": "要袋子吗？", "mots": [["Vols", "你想要"], ["una", "一个"], ["bossa", "袋子"]], "n": [30.35, 32.96], "p": [44.92, 47.52]}, {"qui": "D", "ca": "No, gràcies.", "zh": "不用，谢谢。", "mots": [["No", "不"], ["gràcies", "谢谢"]], "n": [33.41, 36.42], "p": [48.72, 53.94]}]}, "historia": {"titol": "Massa car", "audio": "so/historia11_e5f189eb.mp3", "frases": [{"par": true, "ca": "Al mercat, la Yunyun veu unes cireres.", "zh": "在市场里，芸芸看到一些樱桃。", "t": [0.0, 4.69], "mots": [["Al", "在 / 到", 0], ["mercat", "市场", 1], [","], ["la", "（冠词）", 0], ["Yunyun", "芸芸", 0], ["veu", "看到", 0], ["unes", "一些", 1], ["cireres", "樱桃", 0], ["."]]}, {"par": false, "ca": "«Quant costa?»", "zh": "“多少钱？”", "t": [5.19, 7.89], "mots": [["«"], ["Quant costa", "多少钱", 0], ["?»"]]}, {"par": false, "ca": "«Dotze euros el quilo.»", "zh": "“十二欧一公斤。”", "t": [8.39, 11.93], "mots": [["«"], ["Dotze", "十二", 1], ["euros", "欧元", 0], ["el", "（冠词）", 0], ["quilo", "公斤", 1], [".»"]]}, {"par": false, "ca": "«És massa car!»", "zh": "“太贵了！”", "t": [12.43, 15.25], "mots": [["«"], ["És", "是", 0], ["massa", "太", 0], ["car", "贵", 0], ["!»"]]}, {"par": false, "ca": "Compra maduixes.", "zh": "她买了草莓。", "t": [15.75, 18.48], "mots": [["Compra", "买", 1], ["maduixes", "草莓", 0], ["."]]}, {"par": false, "ca": "Però pensa en les cireres tot el dia.", "zh": "但她一整天都在想那些樱桃。", "t": [18.98, 23.04], "mots": [["Però", "但是", 0], ["pensa", "想", 1], ["en", "（男名前的冠词）", 0], ["les", "（冠词，复数）", 0], ["cireres", "樱桃", 0], ["tot el dia", "一整天", 1], ["."]]}], "noves": [{"c": "mercat", "z": "市场", "so": "so/c_d74fa1b0bd02.mp3"}, {"c": "unes", "z": "一些", "so": "so/c_bf89f3d56b00.mp3"}, {"c": "dotze", "z": "十二", "so": "so/c_9d2cacc0ec5c.mp3"}, {"c": "quilo", "z": "公斤", "so": "so/c_0990dc1460ab.mp3"}, {"c": "compra", "z": "买", "so": "so/c_c35a453b56eb.mp3"}, {"c": "pensa", "z": "想", "so": "so/c_96bd59d37fe1.mp3"}, {"c": "tot el dia", "z": "一整天", "so": "so/c_724293f22232.mp3"}]}}, {"n": 12, "tema": "喜欢不喜欢", "frases": [{"t": "D", "zh": "我超喜欢！", "ca": "M'encanta!", "mots": [["M'encanta", "我超喜欢"]], "so": "so/c_22fb2329502d.mp3"}, {"t": "D", "zh": "我不太喜欢。", "ca": "No m'agrada gaire.", "mots": [["No", "不"], ["m'agrada", "我喜欢"], ["gaire", "很（用于否定：不太）"]], "so": "so/c_7187f727c05c.mp3"}, {"t": "D", "zh": "我也是。", "ca": "Jo també.", "mots": [["Jo", "我"], ["també", "也"]], "so": "so/c_6d4a834d98c0.mp3"}, {"t": "E", "zh": "你喜欢足球吗？", "ca": "T'agrada el futbol?", "mots": [["T'agrada", "你喜欢"], ["el", "（冠词）"], ["futbol", "足球"]], "resp": "No gaire.", "resp_zh": "不太喜欢。", "resp_mots": [["No gaire", "不太"]], "so": "so/c_4da94e334e2c.mp3", "resp_so": "so/c_de4251981429.mp3"}], "escena": {"titol": "看球", "situacio": "晚上，芸芸和Martí、Pau在酒吧看足球。", "pregunta": {"q": "芸芸喜欢足球吗？", "ops": ["不太喜欢", "非常喜欢", "她没说"], "ok": 0}, "noves": [{"c": "visca el barça", "z": "巴萨万岁", "so": "so/c_00f19bb12b62.mp3"}, {"c": "mi", "z": "我（介词后）", "so": "so/c_a29c04d9a25d.mp3"}, {"c": "m'agraden", "z": "我喜欢（复数）", "so": "so/c_c105f3738784.mp3"}], "audio": "so/escolta12_7f778515.mp3", "pausat": "so/pauses12_fbab4611.mp3", "linies": [{"qui": "H", "ca": "Yunyun, t'agrada el futbol?", "zh": "芸芸，你喜欢足球吗？", "mots": [["Yunyun", "芸芸"], ["t'agrada", "你喜欢"], ["el", "（冠词）"], ["futbol", "足球"]], "n": [0.0, 3.56], "p": [0.0, 5.84]}, {"qui": "D", "ca": "No gaire. I a tu?", "zh": "不太喜欢。你呢？", "mots": [["No gaire", "不太"], ["I", "和 / 那"], ["a", "到 / 在"], ["tu", "你"]], "n": [4.01, 8.42], "p": [7.04, 12.69]}, {"qui": "H", "ca": "M'encanta! Visca el Barça!", "zh": "我超喜欢！巴萨万岁！", "mots": [["M'encanta", "我超喜欢"], ["Visca el Barça", "巴萨万岁"]], "n": [8.87, 13.42], "p": [13.89, 19.68]}, {"qui": "D", "ca": "Doncs a mi m'agraden les braves.", "zh": "那我喜欢辣酱土豆。", "mots": [["Doncs", "那 / 那么"], ["a", "到 / 在"], ["mi", "我（介词后）"], ["m'agraden", "我喜欢（复数）"], ["les", "（冠词，复数）"], ["braves", "辣酱土豆"]], "n": [13.87, 17.45], "p": [20.88, 26.96]}, {"qui": "H", "ca": "Jo també!", "zh": "我也是！", "mots": [["Jo", "我"], ["també", "也"]], "n": [17.9, 20.08], "p": [28.16, 30.33]}]}, "historia": {"titol": "El partit", "audio": "so/historia12_b4257d50.mp3", "frases": [{"par": true, "ca": "Avui juga el Barça.", "zh": "今天巴萨有比赛。", "t": [0.0, 3.13], "mots": [["Avui", "今天", 0], ["juga", "比赛 / 玩", 1], ["el", "（冠词）", 0], ["Barça", "巴萨（足球队）", 1], ["."]]}, {"par": false, "ca": "El bar és ple de gent.", "zh": "酒吧里挤满了人。", "t": [3.63, 6.79], "mots": [["El", "（冠词）", 0], ["bar", "酒吧 / 咖啡馆", 0], ["és", "是", 0], ["ple", "满", 1], ["de", "的 / 从", 0], ["gent", "人们", 0], ["."]]}, {"par": false, "ca": "En Martí i en Pau criden molt.", "zh": "Martí和Pau叫得很大声。", "t": [7.29, 11.02], "mots": [["En", "（男名前的冠词）", 0], ["Martí", "Martí", 0], ["i", "和 / 那", 0], ["en", "（男名前的冠词）", 0], ["Pau", "Pau", 0], ["criden", "喊叫", 1], ["molt", "很", 0], ["."]]}, {"par": false, "ca": "A la Yunyun no li agrada gaire el futbol.", "zh": "芸芸不太喜欢足球。", "t": [11.52, 15.92], "mots": [["A", "到 / 在", 0], ["la", "（冠词）", 0], ["Yunyun", "芸芸", 0], ["no", "不", 0], ["li", "（对）他 / 她", 0], ["agrada", "喜欢（让……喜欢）", 1], ["gaire", "很（用于否定：不太）", 0], ["el", "（冠词）", 0], ["futbol", "足球", 0], ["."]]}, {"par": false, "ca": "Però li encanten les braves del bar.", "zh": "但她超喜欢这家酒吧的辣酱土豆。", "t": [16.42, 20.18], "mots": [["Però", "但是", 0], ["li", "（对）他 / 她", 0], ["encanten", "超喜欢（复数）", 1], ["les", "（冠词，复数）", 0], ["braves", "辣酱土豆", 0], ["del", "……的", 1], ["bar", "酒吧 / 咖啡馆", 0], ["."]]}, {"par": false, "ca": "El Barça guanya. La Yunyun també: tres plats de braves.", "zh": "巴萨赢了。芸芸也“赢”了：三盘辣酱土豆。", "t": [20.68, 27.27], "mots": [["El", "（冠词）", 0], ["Barça", "巴萨（足球队）", 1], ["guanya", "赢", 1], ["."], ["La", "（冠词）", 0], ["Yunyun", "芸芸", 0], ["també", "也", 0], [":"], ["tres", "三", 0], ["plats", "盘", 1], ["de", "的 / 从", 0], ["braves", "辣酱土豆", 0], ["."]]}], "noves": [{"c": "juga", "z": "比赛 / 玩", "so": "so/c_7637566446c1.mp3"}, {"c": "barça", "z": "巴萨（足球队）", "so": "so/c_ded3855e96eb.mp3"}, {"c": "ple", "z": "满", "so": "so/c_7a4273e9cfb1.mp3"}, {"c": "criden", "z": "喊叫", "so": "so/c_d56723fa58ba.mp3"}, {"c": "agrada", "z": "喜欢（让……喜欢）", "so": "so/c_9da646f1e6e5.mp3"}, {"c": "encanten", "z": "超喜欢（复数）", "so": "so/c_100006dda9a0.mp3"}, {"c": "del", "z": "……的", "so": "so/c_c1e2fff4ed2f.mp3"}, {"c": "guanya", "z": "赢", "so": "so/c_e950b1ccd5ae.mp3"}, {"c": "plats", "z": "盘", "so": "so/c_e1079dd3cea1.mp3"}]}}, {"n": 13, "tema": "帮忙和道歉", "frases": [{"t": "D", "zh": "不好意思。", "ca": "Perdona.", "mots": [["Perdona", "不好意思"]], "so": "so/c_134560324f61.mp3"}, {"t": "D", "zh": "对不起。", "ca": "Ho sento.", "mots": [["Ho sento", "对不起"]], "so": "so/c_0e96d925c179.mp3"}, {"t": "D", "zh": "我能帮你吗？", "ca": "Et puc ajudar?", "mots": [["Et", "你（宾语）"], ["puc", "我可以"], ["ajudar", "帮忙"]], "so": "so/c_0f603d9ba80f.mp3"}, {"t": "E", "zh": "你能帮我吗？", "ca": "Em pots ajudar?", "mots": [["Em", "我 / 给我"], ["pots", "你能"], ["ajudar", "帮忙"]], "resp": "Sí, és clar.", "resp_zh": "当然可以。", "resp_mots": [["Sí", "是 / 好"], ["és clar", "当然"]], "so": "so/c_8d05a73176d9.mp3", "resp_so": "so/c_e4c5db5dbdfb.mp3"}], "escena": {"titol": "搬家", "situacio": "Pau要搬家，箱子很多。", "pregunta": {"q": "掉了的箱子里是什么？", "ops": ["杯子", "书", "衣服"], "ok": 0}, "noves": [{"c": "faig", "z": "我做", "so": "so/c_f35a6bcb1d06.mp3"}, {"c": "aquesta", "z": "这个", "so": "so/c_f04e93a81888.mp3"}, {"c": "caixa", "z": "箱子", "so": "so/c_a706794507ef.mp3"}, {"c": "cuina", "z": "厨房", "so": "so/c_7389da4dac0c.mp3"}, {"c": "ai", "z": "哎呀", "so": "so/c_47a183b9c990.mp3"}, {"c": "gots", "z": "杯子（复数）", "so": "so/c_a7e9c1f43a3e.mp3"}], "audio": "so/escolta13_9e0d87c7.mp3", "pausat": "so/pauses13_3b896a35.mp3", "linies": [{"qui": "H", "ca": "Yunyun, em pots ajudar?", "zh": "芸芸，你能帮我吗？", "mots": [["Yunyun", "芸芸"], ["em", "我 / 给我"], ["pots", "你能"], ["ajudar", "帮忙"]], "n": [0.0, 3.3], "p": [0.0, 5.6]}, {"qui": "D", "ca": "Sí, és clar. Què faig?", "zh": "当然可以。我做什么？", "mots": [["Sí", "是 / 好"], ["és clar", "当然"], ["Què", "什么"], ["faig", "我做"]], "n": [3.75, 8.13], "p": [6.8, 14.92]}, {"qui": "H", "ca": "Aquesta caixa, a la cuina.", "zh": "这个箱子，放厨房。", "mots": [["Aquesta", "这个"], ["caixa", "箱子"], ["a", "到 / 在"], ["la", "（冠词）"], ["cuina", "厨房"]], "n": [8.58, 11.9], "p": [16.12, 21.55]}, {"qui": "D", "ca": "Ai! Ho sento!", "zh": "哎呀！对不起！", "mots": [["Ai", "哎呀"], ["Ho sento", "对不起"]], "n": [12.35, 15.92], "p": [22.75, 27.89]}, {"qui": "H", "ca": "No passa res. Només són gots.", "zh": "没关系。只是杯子而已。", "mots": [["No passa res", "没关系"], ["Només", "只"], ["són", "是（复数）/ 点了"], ["gots", "杯子（复数）"]], "n": [16.37, 21.28], "p": [29.09, 35.2]}]}, "historia": {"titol": "La mudança", "audio": "so/historia13_8a04312d.mp3", "frases": [{"par": true, "ca": "En Pau canvia de pis.", "zh": "Pau要搬家。", "t": [0.0, 3.13], "mots": [["En", "（男名前的冠词）", 0], ["Pau", "Pau", 0], ["canvia de pis", "搬家", 1], ["."]]}, {"par": false, "ca": "Té moltes caixes.", "zh": "他有很多箱子。", "t": [3.63, 6.55], "mots": [["Té", "有 / 给你", 0], ["moltes", "很多", 1], ["caixes", "箱子（复数）", 1], ["."]]}, {"par": false, "ca": "La Yunyun l'ajuda.", "zh": "芸芸帮他。", "t": [7.05, 9.92], "mots": [["La", "（冠词）", 0], ["Yunyun", "芸芸", 0], ["l'ajuda", "帮他", 1], ["."]]}, {"par": false, "ca": "Una caixa cau.", "zh": "一个箱子掉了。", "t": [10.42, 13.07], "mots": [["Una", "一个", 0], ["caixa", "箱子", 0], ["cau", "掉", 1], ["."]]}, {"par": false, "ca": "«Ho sento!»", "zh": "“对不起！”", "t": [13.57, 16.03], "mots": [["«"], ["Ho sento", "对不起", 0], ["!»"]]}, {"par": false, "ca": "«No passa res. Eren gots vells.»", "zh": "“没关系。反正是旧杯子。”", "t": [16.53, 21.82], "mots": [["«"], ["No passa res", "没关系", 0], ["."], ["Eren", "是（过去）", 1], ["gots", "杯子（复数）", 0], ["vells", "旧的", 1], [".»"]]}], "noves": [{"c": "canvia de pis", "z": "搬家", "so": "so/c_d13d7570afe9.mp3"}, {"c": "moltes", "z": "很多", "so": "so/c_466e82a4aaa8.mp3"}, {"c": "caixes", "z": "箱子（复数）", "so": "so/c_37dc182436c1.mp3"}, {"c": "l'ajuda", "z": "帮他", "so": "so/c_25702b71a067.mp3"}, {"c": "cau", "z": "掉", "so": "so/c_1f3db06cec6e.mp3"}, {"c": "eren", "z": "是（过去）", "so": "so/c_5adc342381e5.mp3"}, {"c": "vells", "z": "旧的", "so": "so/c_99f389f7c8b1.mp3"}]}}, {"n": 14, "tema": "有空没空", "frases": [{"t": "D", "zh": "现在几点？", "ca": "Quina hora és?", "mots": [["Quina", "哪个 / 多么"], ["hora", "点钟 / 时间"], ["és", "是"]], "so": "so/c_6c18c9b0865d.mp3"}, {"t": "E", "zh": "你有空吗？", "ca": "Tens temps?", "mots": [["Tens", "你有"], ["temps", "时间"]], "resp": "Ara no, després.", "resp_zh": "现在没空，待会儿吧。", "resp_mots": [["Ara", "现在"], ["no", "不"], ["després", "然后 / 之后"]], "so": "so/c_ec3a1c7aa272.mp3", "resp_so": "so/c_1f088984a92e.mp3"}, {"t": "D", "zh": "我今天不行。", "ca": "Avui no puc.", "mots": [["Avui", "今天"], ["no", "不"], ["puc", "我可以"]], "so": "so/c_7b054743f22e.mp3"}, {"t": "D", "zh": "明天可以。", "ca": "Demà sí.", "mots": [["Demà", "明天"], ["sí", "是 / 好"]], "so": "so/c_cc85ed8119cd.mp3"}], "escena": {"titol": "改天", "situacio": "Pau想今天去海边。", "pregunta": {"q": "他们什么时候去海边？", "ops": ["明天十二点", "今天", "明天十点"], "ok": 0}, "noves": [{"c": "platja", "z": "海边", "so": "so/c_0de3a0ec86cd.mp3"}, {"c": "a les deu", "z": "十点", "so": "so/c_921893ac6384.mp3"}, {"c": "tan d'hora", "z": "那么早", "so": "so/c_fcccca423e6a.mp3"}, {"c": "millor", "z": "更好", "so": "so/c_564d8f7316d1.mp3"}, {"c": "a les dotze", "z": "十二点", "so": "so/c_020cb1c1cb88.mp3"}], "audio": "so/escolta14_c48de56e.mp3", "pausat": "so/pauses14_3dd96e73.mp3", "linies": [{"qui": "H", "ca": "Tens temps? Anem a la platja?", "zh": "你有空吗？去海边？", "mots": [["Tens", "你有"], ["temps", "时间"], ["Anem", "我们去"], ["a", "到 / 在"], ["la", "（冠词）"], ["platja", "海边"]], "n": [0.0, 4.67], "p": [0.0, 5.89]}, {"qui": "D", "ca": "Avui no puc.", "zh": "我今天不行。", "mots": [["Avui", "今天"], ["no", "不"], ["puc", "我可以"]], "n": [5.12, 7.75], "p": [7.09, 9.72]}, {"qui": "H", "ca": "I demà?", "zh": "那明天呢？", "mots": [["I", "和 / 那"], ["demà", "明天"]], "n": [8.2, 10.42], "p": [10.92, 13.14]}, {"qui": "D", "ca": "Demà sí. A quina hora?", "zh": "明天可以。几点？", "mots": [["Demà", "明天"], ["sí", "是 / 好"], ["A", "到 / 在"], ["quina", "哪个 / 多么"], ["hora", "点钟 / 时间"]], "n": [10.87, 15.01], "p": [14.34, 19.7]}, {"qui": "H", "ca": "A les deu.", "zh": "十点。", "mots": [["A les deu", "十点"]], "n": [15.46, 17.68], "p": [20.9, 23.12]}, {"qui": "D", "ca": "Tan d'hora? Millor a les dotze.", "zh": "那么早？十二点吧。", "mots": [["Tan d'hora", "那么早"], ["Millor", "更好"], ["a les dotze", "十二点"]], "n": [18.13, 22.82], "p": [24.32, 30.23]}, {"qui": "H", "ca": "D'acord, a les dotze.", "zh": "好，十二点。", "mots": [["D'acord", "好的"], ["a les dotze", "十二点"]], "n": [23.27, 26.52], "p": [31.43, 36.76]}]}, "historia": {"titol": "La platja", "audio": "so/historia14_95358d3e.mp3", "frases": [{"par": true, "ca": "En Pau sempre vol anar a la platja.", "zh": "Pau总想去海边。", "t": [0.0, 3.95], "mots": [["En", "（男名前的冠词）", 0], ["Pau", "Pau", 0], ["sempre", "总是", 0], ["vol", "想要", 1], ["anar", "去", 1], ["a", "到 / 在", 0], ["la", "（冠词）", 0], ["platja", "海边", 0], ["."]]}, {"par": false, "ca": "Fa sol? Platja.", "zh": "出太阳？去海边。", "t": [4.45, 8.23], "mots": [["Fa sol", "出太阳", 1], ["?"], ["Platja", "海边", 0], ["."]]}, {"par": false, "ca": "Fa fred? Platja.", "zh": "天冷？也去海边。", "t": [8.73, 12.58], "mots": [["Fa fred", "天冷", 1], ["?"], ["Platja", "海边", 0], ["."]]}, {"par": false, "ca": "«Avui no puc», diu la Yunyun.", "zh": "“我今天不行。”芸芸说。", "t": [13.08, 16.86], "mots": [["«"], ["Avui", "今天", 0], ["no", "不", 0], ["puc", "我可以", 0], ["»,"], ["diu", "说", 0], ["la", "（冠词）", 0], ["Yunyun", "芸芸", 0], ["."]]}, {"par": false, "ca": "«I demà?»", "zh": "“那明天呢？”", "t": [17.36, 19.53], "mots": [["«"], ["I", "和 / 那", 0], ["demà", "明天", 0], ["?»"]]}, {"par": false, "ca": "«Demà sí. Però a les dotze.»", "zh": "“明天可以。不过要十二点。”", "t": [20.03, 24.92], "mots": [["«"], ["Demà", "明天", 0], ["sí", "是 / 好", 0], ["."], ["Però", "但是", 0], ["a les dotze", "十二点", 0], [".»"]]}], "noves": [{"c": "vol", "z": "想要", "so": "so/c_0d18b1ae0be4.mp3"}, {"c": "anar", "z": "去", "so": "so/c_c293a67bc871.mp3"}, {"c": "fa sol", "z": "出太阳", "so": "so/c_060107d00012.mp3"}, {"c": "fa fred", "z": "天冷", "so": "so/c_411951a6b3a7.mp3"}]}}]}, {"num": 3, "titol": "第三周", "dies": [{"n": 15, "tema": "告别", "frases": [{"t": "E", "zh": "你要走了？", "ca": "Ja te'n vas?", "mots": [["Ja", "已经 / 马上"], ["te'n vas", "你要走"]], "resp": "Sí, és tard.", "resp_zh": "嗯，太晚了。", "resp_mots": [["Sí", "是 / 好"], ["és", "是"], ["tard", "晚"]], "so": "so/c_e2eb5f89aa6c.mp3", "resp_so": "so/c_2be045bca423.mp3"}, {"t": "D", "zh": "我走了。", "ca": "Me'n vaig.", "mots": [["Me'n vaig", "我要走了"]], "so": "so/c_7886285cb938.mp3"}, {"t": "D", "zh": "明天见！", "ca": "Fins demà!", "mots": [["Fins demà", "明天见"]], "so": "so/c_37e743c53849.mp3"}, {"t": "D", "zh": "回头见！", "ca": "Ens veiem!", "mots": [["Ens veiem", "回头见"]], "so": "so/c_47c0846fe230.mp3"}], "escena": {"titol": "在门口", "situacio": "晚上，芸芸在Pau家，准备回家。", "pregunta": {"q": "芸芸为什么要走？", "ops": ["很晚了，她困了", "她饿了", "她不喜欢那里"], "ok": 0}, "noves": [], "audio": "so/escolta15_609547e4.mp3", "pausat": "so/pauses15_54778926.mp3", "linies": [{"qui": "D", "ca": "Bé, me'n vaig.", "zh": "好了，我走了。", "mots": [["Bé", "好"], ["me'n vaig", "我要走了"]], "n": [0.0, 2.84], "p": [0.0, 5.26]}, {"qui": "H", "ca": "Ja te'n vas?", "zh": "你要走了？", "mots": [["Ja", "已经 / 马上"], ["te'n vas", "你要走"]], "n": [3.29, 5.66], "p": [6.46, 8.83]}, {"qui": "D", "ca": "Sí, és tard i tinc son.", "zh": "嗯，很晚了，我困了。", "mots": [["Sí", "是 / 好"], ["és", "是"], ["tard", "晚"], ["i", "和 / 那"], ["tinc", "我有"], ["son", "困"]], "n": [6.11, 9.6], "p": [10.03, 18.34]}, {"qui": "H", "ca": "D'acord. Fins demà!", "zh": "好。明天见！", "mots": [["D'acord", "好的"], ["Fins demà", "明天见"]], "n": [10.05, 13.97], "p": [19.54, 24.73]}, {"qui": "D", "ca": "Ens veiem! Adéu!", "zh": "回头见！再见！", "mots": [["Ens veiem", "回头见"], ["Adéu", "再见"]], "n": [14.42, 18.32], "p": [25.93, 31.24]}]}, "historia": {"titol": "Adéu, adéu, adéu", "audio": "so/historia15_a5498410.mp3", "frases": [{"par": true, "ca": "A Catalunya, dir adéu és llarg.", "zh": "在加泰罗尼亚，说再见要说很久。", "t": [0.0, 4.04], "mots": [["A", "到 / 在", 0], ["Catalunya", "加泰罗尼亚", 1], [","], ["dir", "说", 1], ["adéu", "再见", 0], ["és", "是", 0], ["llarg", "长 / 久", 1], ["."]]}, {"par": false, "ca": "«Bé, me'n vaig.»", "zh": "“好了，我走了。”", "t": [4.54, 7.65], "mots": [["«"], ["Bé", "好", 0], [","], ["me'n vaig", "我要走了", 0], [".»"]]}, {"par": false, "ca": "Però ningú no se'n va.", "zh": "可是谁也没走。", "t": [8.15, 11.19], "mots": [["Però", "但是", 0], ["ningú", "没有人", 1], ["no", "不", 0], ["se'n va", "走", 1], ["."]]}, {"par": false, "ca": "Parlen deu minuts més a la porta.", "zh": "他们在门口又聊了十分钟。", "t": [11.69, 15.68], "mots": [["Parlen", "聊天 / 说话", 1], ["deu", "十", 0], ["minuts", "分钟", 0], ["més", "更 / 再", 0], ["a la porta", "在门口", 1], ["."]]}, {"par": false, "ca": "«Adéu! Fins demà! Ens veiem!»", "zh": "“再见！明天见！回头见！”", "t": [16.18, 22.22], "mots": [["«"], ["Adéu", "再见", 0], ["!"], ["Fins demà", "明天见", 0], ["!"], ["Ens veiem", "回头见", 0], ["!»"]]}, {"par": false, "ca": "La Yunyun arriba a casa a la una.", "zh": "芸芸凌晨一点才到家。", "t": [22.72, 26.76], "mots": [["La", "（冠词）", 0], ["Yunyun", "芸芸", 0], ["arriba", "到 / 来了", 0], ["a casa", "回家 / 在家", 0], ["a la una", "一点", 1], ["."]]}], "noves": [{"c": "catalunya", "z": "加泰罗尼亚", "so": "so/c_add59a50607b.mp3"}, {"c": "dir", "z": "说", "so": "so/c_717c1ccaf7be.mp3"}, {"c": "llarg", "z": "长 / 久", "so": "so/c_b8093980dcb2.mp3"}, {"c": "ningú", "z": "没有人", "so": "so/c_fd257b14b38e.mp3"}, {"c": "se'n va", "z": "走", "so": "so/c_67933b480e3f.mp3"}, {"c": "parlen", "z": "聊天 / 说话", "so": "so/c_68c320a00cae.mp3"}, {"c": "a la porta", "z": "在门口", "so": "so/c_b1d7c6ab4c37.mp3"}, {"c": "a la una", "z": "一点", "so": "so/c_14e003b16805.mp3"}]}}]}];
+const CLAU = "yunyun-catala-v1";
+const INICI = "2026-11-27";   // el dia 1, el mateix per a tothom que obri la pàgina
+
+// ---------- Utilitats ----------
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "value") el.value = v;
+    else if (k === "svg") el.innerHTML = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : String(v));
+  }
+  for (const k of kids.flat(Infinity)) if (k != null && k !== false) el.append(k instanceof Node ? k : String(k));
+  return el;
+}
+const posa = (el, ...kids) => el.replaceChildren(...kids.flat(Infinity).filter(k => k != null && k !== false));
+const SVG = {
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
+  avui: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>',
+  repas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v11"/></svg>',
+  setmana: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h18"/><circle cx="5" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg>',
+  progres: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
+};
+
+const SETMANA_DIES = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const sumaDies = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+const diesEntre = (a, b) => Math.round((parse(b) - parse(a)) / 86400000);
+const avui = () => iso(new Date());
+const llarg = s => { const d = parse(s); return `${d.getMonth() + 1}月${d.getDate()}日 ${SETMANA_DIES[d.getDay()]}`; };
+const curt = s => { const d = parse(s); return `${d.getMonth() + 1}/${d.getDate()}`; };
+
+// ---------- Estat (es desa en aquest mòbil) ----------
+function carrega() {
+  try { const e = JSON.parse(localStorage.getItem(CLAU)); if (e && e.inici) return e; } catch (_) {}
+  return { inici: INICI, srs: {}, registre: [], dies: {}, config: {} };
+}
+const E = carrega();
+function desa() { try { localStorage.setItem(CLAU, JSON.stringify(E)); } catch (_) {} }
+desa();
+
+const BLOCS = ["anki", "escolta", "lectura"];
+const NOM = { anki: "复习卡片", escolta: "听力", lectura: "故事" };
+const MINUTS = { anki: 10, escolta: 10, lectura: 10 };
+
+const S = { vista: "avui", data: avui(), sessio: null, celSel: null };
+const totsDies = () => SETMANES.flatMap(w => w.dies.map(dia => ({ w, dia })));
+const dataDe = n => sumaDies(E.inici, n - 1);
+const infoDe = data => { const n = diesEntre(E.inici, data) + 1; return totsDies().find(x => x.dia.n === n) || null; };
+const primerDia = () => E.inici;
+const darrerDia = () => dataDe(totsDies().length);
+const nouLog = () => ({ blocs: {} });
+const compta = log => !!(log && (log.blocs?.anki || log.minim));
+function fetsDe(data) {
+  const info = infoDe(data), log = E.dies[data];
+  if (!info) return { fets: 0, total: 0 };
+  return { fets: BLOCS.filter(b => log?.blocs?.[b]).length, total: BLOCS.length };
+}
+function patchLog(data, fn) {
+  const log = E.dies[data] ? structuredClone(E.dies[data]) : nouLog();
+  log.blocs = { ...(log.blocs || {}) };
+  fn(log);
+  E.dies[data] = log;
+  desa();
+  refresca(false);
+}
+
+// ---------- Àudio ----------
+const reproductor = new Audio();
+reproductor.preload = "auto";
+let botoSonant = null;
+reproductor.addEventListener("ended", () => botoSonant?.classList.remove("sona"));
+let fiTram = null;
+reproductor.addEventListener("timeupdate", () => {
+  if (fiTram != null && reproductor.currentTime >= fiTram) { reproductor.pause(); fiTram = null; botoSonant?.classList.remove("sona"); botoSonant = null; }
+});
+// Reprodueix només un tros d'un fitxer: una frase dins de la pista sencera
+function sonaTram(src, tram, boto) {
+  botoSonant?.classList.remove("sona");
+  if (botoSonant === boto && !reproductor.paused) { reproductor.pause(); botoSonant = null; fiTram = null; return; }
+  const abs = new URL(src, location.href).href;
+  const situa = () => { reproductor.currentTime = tram[0]; fiTram = tram[1]; };
+  if (reproductor.src === abs && reproductor.readyState >= 1) situa();
+  else { fiTram = null; reproductor.src = abs; reproductor.addEventListener("loadedmetadata", situa, { once: true }); }
+  reproductor.play().catch(() => {});
+  botoSonant = boto;
+  boto?.classList.add("sona");
+}
+function sona(src, boto) {
+  fiTram = null;
+  botoSonant?.classList.remove("sona");
+  if (botoSonant === boto && !reproductor.paused) { reproductor.pause(); botoSonant = null; return; }
+  reproductor.src = src;
+  reproductor.play().catch(() => {});
+  botoSonant = boto;
+  boto?.classList.add("sona");
+}
+const botoPlay = (src, etiqueta, petit) => src
+  ? h("button", { class: "play" + (petit ? " petit" : ""), "aria-label": "播放：" + etiqueta, svg: SVG.play, onclick: e => sona(src, e.currentTarget) })
+  : h("span");
+const audios = {};
+function audioEl(src, clau) {
+  const k = clau + "|" + src;
+  return audios[k] ||= h("audio", { controls: true, preload: "none", src });
+}
+
+// Traducció paraula per paraula: la paraula catalana i, a sota, què vol dir
+const glossa = mots => mots?.length > 1 ? h("div", { class: "glossa" }, mots.map(([ca, zh]) =>
+  h("span", { class: "mot" }, h("span", { class: "ca", lang: "ca" }, ca), h("span", { class: "zh" }, zh)))) : null;
+
+function llistaFrases(frases) {
+  return h("ul", { class: "frases" }, frases.map(f => h("li", { class: "frase" },
+    botoPlay(f.so, f.ca),
+    h("div", { class: "frase-text" },
+      h("span", { class: "etiqueta" }, f.t === "D" ? "要会说" : "要听懂"),
+      h("span", { class: "ca", lang: "ca" }, f.ca),
+      h("span", { class: "zh" }, f.zh),
+      glossa(f.mots),
+      f.resp ? h("div", { class: "resp" }, h("span", { class: "etiqueta" }, "回答"),
+        h("span", { class: "ca", lang: "ca" }, f.resp), botoPlay(f.resp_so, f.resp, true), h("span", { class: "zh" }, f.resp_zh)) : null))));
+}
+
+// ---------- Escolta per escenes i lectura de cada dia ----------
+// Els ginys es guarden per dia perquè tornar a pintar la ruta no perdi el pas on ets.
+const ginys = {};
+const ginyDe = (k, fn) => ginys[k] ||= fn();
+const llistaNoves = noves => noves?.length ? h("ul", { class: "frases" }, noves.map(n => h("li", { class: "frase" },
+  botoPlay(n.so, n.c),
+  h("div", { class: "frase-text" }, h("span", { class: "ca", lang: "ca" }, n.c), h("span", { class: "zh" }, n.z))))) : null;
+
+function ginyEscena(data, dia) {
+  const e = dia.escena, arrel = h("div", { class: "esc" });
+  const tot = [e.linies[0].n[0], e.linies.at(-1).n[1]];
+  let pas = 0, cua = [], fetes = 0, vista = false, triada = null, final = null;
+  const fallades = new Set();
+  const sonaPrimer = () => arrel.querySelector(".play.gran")?.click();
+  const anar = n => { pas = n; vista = false; pinta(); if (n > 0 && n < 4) sonaPrimer(); };
+  const titol = (n, t) => h("h3", null, n ? `${n} / 3 · ${t}` : t);
+  const botoGran = (tram, nom) => h("button", { class: "play gran", "aria-label": nom, svg: SVG.play, onclick: ev => sonaTram(e.audio, tram, ev.currentTarget) });
+  const vistes = [
+    () => [titol(0, e.titol), h("p", null, e.situacio),
+      e.noves.length ? h("p", { class: "estat" }, "今天的新词。其他的你都学过了。") : null,
+      llistaNoves(e.noves),
+      h("button", { class: "btn primari", onclick: () => anar(1) }, "开始")],
+    () => {
+      const p = e.pregunta;
+      return [titol(1, "整段听"), h("p", null, "不看文字。不用全部听懂，只要知道发生了什么。"),
+        h("div", { class: "esc-play" }, botoGran(tot, "播放整段对话")),
+        h("p", { class: "esc-preg" }, p.q),
+        h("div", { class: "esc-ops" }, p.ops.map((o, i) => h("button", { class: "btn" + (triada != null && i === p.ok ? " ok" : triada === i ? " ko" : ""), disabled: triada != null, onclick: () => { triada = i; pinta(); } }, o))),
+        triada != null ? h("button", { class: "btn primari", onclick: () => { cua = e.linies.map((_, i) => i); fetes = 0; anar(2); } }, "现在一句一句听") : null];
+    },
+    () => {
+      const l = e.linies[cua[0]];
+      return [titol(2, "一句一句听"), h("p", { class: "estat" }, `第 ${fetes + 1} 句，共 ${fetes + cua.length} 句`),
+        h("div", { class: "esc-play" }, botoGran(l.n, "播放这一句"),
+          h("button", { class: "btn", onclick: ev => sonaTram(e.pausat, l.p, ev.currentTarget) }, "分段慢听")),
+        vista ? [h("p", { class: "esc-ca", lang: "ca" }, l.ca),
+          glossa(l.mots),
+          h("p", { class: "esc-zh" }, l.zh),
+          h("p", { class: "estat" }, "模仿录音，大声说一遍。"),
+          h("div", { class: "fila" },
+            h("button", { class: "btn", onclick: () => { fallades.add(cua[0]); cua.push(cua.shift()); vista = false; pinta(); sonaPrimer(); } }, "没听懂"),
+            h("button", { class: "btn primari", onclick: () => { cua.shift(); fetes++; vista = false; if (cua.length) { pinta(); sonaPrimer(); } else anar(3); } }, "听懂了"))]
+        : h("button", { class: "btn primari", onclick: () => { vista = true; pinta(); } }, "看看说了什么")];
+    },
+    () => [titol(3, "再听一次整段"), h("p", null, "不看文字。感受一下，比第一次多听懂了多少。"),
+      h("div", { class: "esc-play" }, botoGran(tot, "播放整段对话")),
+      h("button", { class: "btn primari", onclick: () => {
+        final = e.linies.length - fallades.size;
+        patchLog(data, l => { l.blocs.escolta = true; l.escolta = { ok: final, total: e.linies.length }; });
+        pas = 4; pinta();
+      } }, "完成")],
+    () => [h("h3", null, `第一次就听懂了 ${final} / ${e.linies.length} 句`),
+      h("p", { class: "estat" }, "同一段录音多听几遍，进步最快。坐地铁的时候也可以听。"),
+      audioEl(e.audio, "esc"),
+      h("button", { class: "btn", onclick: () => { fallades.clear(); triada = null; pas = 0; pinta(); } }, "再来一遍")],
+  ];
+  const pinta = () => posa(arrel, vistes[pas]());
+  pinta();
+  return arrel;
+}
+
+function ginyLectura(data, dia) {
+  const r = dia.historia;
+  const full = h("div", { class: "full", role: "dialog", "aria-label": "意思", hidden: true });
+  const text = h("div", { class: "hist", lang: "ca" });
+  const reproductorHist = audioEl(r.audio, "hist");
+  let marcat = null;
+  const tanca = () => { full.hidden = true; marcat?.setAttribute("aria-pressed", "false"); marcat = null; };
+  function obre(boto, m, f) {
+    if (marcat === boto) return tanca();
+    marcat?.setAttribute("aria-pressed", "false");
+    marcat = boto; boto.setAttribute("aria-pressed", "true");
+    posa(full,
+      h("div", { class: "full-cap" }, h("span", { class: "ca", lang: "ca" }, m[0]),
+        h("button", { class: "full-x", "aria-label": "关闭", onclick: tanca }, "×")),
+      h("p", { class: "full-zh" }, m[1]),
+      h("div", { class: "full-frase" },
+        h("button", { class: "play petit", "aria-label": "播放这一句", svg: SVG.play, onclick: e => { reproductorHist.pause(); sonaTram(r.audio, f.t, e.currentTarget); } }),
+        h("span", null, f.zh)));
+    full.hidden = false;
+  }
+  const paragrafs = [];
+  for (const f of r.frases) {
+    if (f.par || !paragrafs.length) paragrafs.push([]);
+    // Els signes van enganxats a la paraula: cap línia no comença amb un signe
+    let grup = null, obertura = "";
+    for (const m of f.mots) {
+      if (m.length === 1) {
+        const obre_ = m[0].replace(/[^«¿¡“(]/g, ""), tanca_ = m[0].replace(/[«¿¡“(]/g, "");
+        if (tanca_ && grup) grup.append(h("span", { class: "signe" }, tanca_));
+        obertura += obre_;
+        continue;
+      }
+      grup = h("span", { class: "g" }, obertura ? h("span", { class: "signe" }, obertura) : null,
+        h("button", { class: "m" + (m[2] ? " nova" : ""), "aria-pressed": "false", onclick: e => obre(e.currentTarget, m, f) }, m[0]));
+      obertura = "";
+      paragrafs.at(-1).push(grup, " ");
+    }
+  }
+  posa(text, paragrafs.map(p => h("p", null, p)));
+  return h("div", { class: "lect" },
+    h("h3", { lang: "ca" }, r.titol),
+    r.noves.length ? h("details", { class: "plec", open: true }, h("summary", null, `${r.noves.length} 个新词`), llistaNoves(r.noves)) : null,
+    h("p", { class: "estat" }, "点任何一个词，就能看到意思和整句的中文。"),
+    text,
+    reproductorHist,
+    h("div", { class: "fila" },
+      h("button", { class: "btn primari", onclick: () => { tanca(); patchLog(data, l => { l.blocs.lectura = true; }); } }, "读完了")),
+    full);
+}
+
+// ---------- Vista: Avui ----------
+function canviaDia(n) { S.data = sumaDies(S.data, n); refresca(true); }
+
+function capcalera(info) {
+  let titol = "还没有内容";
+  if (info) titol = info.dia.tema;
+  else if (S.data < primerDia()) titol = "还没开始";
+  else if (S.data > darrerDia()) titol = "新内容快来了";
+  return h("header", { class: "cap" },
+    h("div", { class: "cap-nav" },
+      h("button", { class: "icona-btn", "aria-label": "前一天", disabled: S.data <= primerDia(), onclick: () => canviaDia(-1) }, "‹"),
+      h("span", { class: "eyebrow" }, llarg(S.data)),
+      h("button", { class: "icona-btn", "aria-label": "后一天", disabled: S.data >= darrerDia(), onclick: () => canviaDia(1) }, "›")),
+    h("div", { class: "cap-titol" },
+      h("h1", null, titol),
+      info ? h("div", { class: "segell", id: "segell", "aria-label": "今天完成了", hidden: true }, "完成") : null),
+    info ? h("p", { class: "meta" }, `第${info.w.num}周 · 第${info.dia.n}天${S.data === avui() ? " · 今天" : ""}`) : null,
+    info ? h("div", { class: "barra", id: "barra", "aria-hidden": "true" }, BLOCS.map(b => h("span", { "data-b": b }))) : null,
+    info ? h("p", { class: "estat", id: "progres-text" }) : null,
+    S.data !== avui() ? h("div", null, h("button", { class: "btn", onclick: () => { S.data = avui(); refresca(true); } }, "回到今天")) : null);
+}
+
+function cosBloc(b, info, data) {
+  const { dia } = info;
+  switch (b) {
+    case "anki": {
+      const { repassos, noves } = cua();
+      const pendents = data === avui() ? `今天有 ${repassos.length} 张复习、${noves.length} 张新卡片。` : "";
+      return [
+        h("p", null, pendents + "翻卡片之前，先用加泰罗尼亚语大声说出来。"),
+        data === avui() ? h("div", null, h("button", { class: "btn primari", onclick: () => mostra("repas") }, "打开复习")) : null,
+        h("details", { class: "plec" }, h("summary", null, `这一天的 ${dia.frases.length} 个句子`), llistaFrases(dia.frases))];
+    }
+    case "escolta": return [ginyDe(data + "|e", () => ginyEscena(data, dia))];
+    case "lectura": return [ginyDe(data + "|h", () => ginyLectura(data, dia))];
+  }
+  return [];
+}
+
+function buildAvui() {
+  const root = $("#v-avui");
+  const info = infoDe(S.data);
+  if (!info) return posa(root, capcalera(null),
+    h("p", null, S.data > darrerDia() ? "现在的内容都在这里了。新的内容很快就会加上，同一个链接打开就有。" : S.data < primerDia() ? `${llarg(primerDia())}开始。到时候见！` : ""));
+  posa(root,
+    capcalera(info),
+    h("ol", { class: "ruta" }, BLOCS.map(b => h("li", { class: "parada", "data-b": b },
+      h("button", { class: "punt", "aria-pressed": "false", "aria-label": `${NOM[b]}：完成`, svg: SVG.check, onclick: () => patchLog(S.data, l => { l.blocs[b] = !l.blocs[b]; }) }),
+      h("div", { class: "parada-cos" },
+        h("div", { class: "parada-cap" }, h("h2", null, NOM[b]), h("span", { class: "min" }, MINUTS[b] + " 分钟")),
+        cosBloc(b, info, S.data))))),
+    h("div", { class: "bloc" },
+      h("button", { class: "btn toggle", id: "b-minim", "aria-pressed": "false", onclick: () => patchLog(S.data, l => { l.minim = !l.minim; }) }, "今天只能做最少的"),
+      h("p", { class: "estat" }, "最少：复习卡片 5 分钟。这样连续天数不会断。")));
+  syncAvui(false);
+}
+function syncAvui(animar = true) {
+  const root = $("#v-avui");
+  if (!infoDe(S.data)) return;
+  const log = E.dies[S.data] || {};
+  let fets = 0;
+  for (const b of BLOCS) {
+    const on = !!log.blocs?.[b];
+    if (on) fets++;
+    const li = root.querySelector(`.parada[data-b="${b}"]`);
+    if (li) { li.classList.toggle("fet", on); li.querySelector(".punt").setAttribute("aria-pressed", String(on)); }
+    root.querySelector(`#barra [data-b="${b}"]`)?.classList.toggle("fet", on);
+  }
+  const segell = $("#segell");
+  if (segell) {
+    const complet = fets === BLOCS.length;
+    if (complet && segell.hidden && animar) segell.classList.add("estampa");
+    if (!complet) segell.classList.remove("estampa");
+    segell.hidden = !complet;
+  }
+  const pt = $("#progres-text");
+  if (pt) pt.textContent = fets === BLOCS.length ? "今天全部完成了。" : `完成了 ${fets} / ${BLOCS.length} 站`;
+  $("#b-minim")?.setAttribute("aria-pressed", String(!!log.minim));
+}
+
+// ---------- Repàs: repetició espaiada FSRS-6, igual que al hub ----------
+// «No» la torna a mostrar en aquesta sessió. Cada resposta es guarda al registre per ajustar els paràmetres més endavant.
+const NOVES_DIA = 4;
+const RETENCIO = 0.9;
+const W = [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796,
+  1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542];
+const DECAY = -W[20], FACTOR = Math.pow(0.9, 1 / DECAY) - 1;
+const clampD = d => Math.min(10, Math.max(1, d));
+const d0 = g => clampD(W[4] - Math.exp(W[5] * (g - 1)) + 1);
+const recuperabilitat = (dies, s) => Math.pow(1 + FACTOR * dies / s, DECAY);
+const interval = s => Math.min(365, Math.max(1, Math.round(s / FACTOR * (Math.pow(RETENCIO, 1 / DECAY) - 1))));
+function fsrs(e, g, t) {
+  if (e.s == null) return { s: W[g - 1], d: d0(g) };
+  const dies = diesEntre(e.last, t);
+  let s;
+  if (dies <= 0) {
+    s = e.s * Math.exp(W[17] * (g - 3 + W[18])) * Math.pow(e.s, -W[19]);
+    if (g >= 3) s = Math.max(s, e.s);
+  } else {
+    const r = recuperabilitat(dies, e.s);
+    s = g === 1
+      ? Math.min(W[11] * Math.pow(e.d, -W[12]) * (Math.pow(e.s + 1, W[13]) - 1) * Math.exp(W[14] * (1 - r)), e.s / Math.exp(W[17] * W[18]))
+      : e.s * (1 + Math.exp(W[8]) * (11 - e.d) * Math.pow(e.s, -W[9]) * (Math.exp(W[10] * (1 - r)) - 1));
+  }
+  const dp = e.d - W[6] * (g - 3) * (10 - e.d) / 9;
+  return { s: Math.max(0.01, s), d: clampD(W[7] * d0(4) + (1 - W[7]) * dp) };
+}
+function idTargeta(f) {
+  let x = 5381;
+  for (const ch of f.t + f.ca) x = ((x << 5) + x + ch.codePointAt(0)) >>> 0;
+  return "c" + x.toString(36);
+}
+function totesTargetes() {
+  const t = avui(), out = [];
+  for (const { dia } of totsDies()) if (dataDe(dia.n) <= t)
+    for (const f of dia.frases) out.push({ id: idTargeta(f), f });
+  return out;
+}
+const estatDe = c => E.srs[c.id];
+function cua() {
+  const t = avui(), totes = totesTargetes();
+  const repassos = totes.filter(c => estatDe(c)?.due <= t).sort((a, b) => estatDe(a).due.localeCompare(estatDe(b).due));
+  const avuiIntroduides = totes.filter(c => estatDe(c)?.intro === t).length;
+  const noves = totes.filter(c => !estatDe(c)).slice(0, Math.max(0, NOVES_DIA - avuiIntroduides));
+  return { repassos, noves };
+}
+function comencaRepas() {
+  const { repassos, noves } = cua();
+  S.sessio = { cua: [...repassos.map(c => ({ c })), ...noves.map(c => ({ c, nova: true }))], girada: false, fetes: 0 };
+  renderRepas();
+  sonaFront();
+}
+function sonaFront() {
+  const it = S.sessio?.cua[0];
+  if (it && it.c.f.t === "E") { const b = $("#repas-play"); if (b) sona(it.c.f.so, b); }
+}
+function gira() {
+  S.sessio.girada = true;
+  renderRepas();
+  const f = S.sessio.cua[0].c.f;
+  const b = $("#repas-play");
+  if (b && f.t === "D") sona(f.so, b);
+}
+function respon(bona) {
+  const s = S.sessio, item = s.cua.shift(), c = item.c, t = avui();
+  const anterior = estatDe(c);
+  const e = { reps: 0, lapses: 0, intro: t, ...(anterior || {}) };
+  const g = bona ? 3 : 1;
+  const transcorregut = anterior?.last ? diesEntre(anterior.last, t) : -1;
+  Object.assign(e, fsrs(e, g, t));
+  e.last = t;
+  if (bona) {
+    let ivl = interval(e.s);
+    if (ivl >= 3) ivl = Math.max(2, Math.round(ivl * (0.95 + Math.random() * 0.1)));   // petit desordre perquè no s'amunteguin
+    e.ivl = ivl;
+    e.reps++;
+  } else {
+    if (transcorregut > 0) e.lapses++;
+    e.ivl = 0;
+    s.cua.splice(Math.min(4, s.cua.length), 0, { c });
+  }
+  e.s = +e.s.toFixed(3); e.d = +e.d.toFixed(3);
+  e.due = sumaDies(t, e.ivl);
+  E.srs[c.id] = e;
+  E.registre = [...(E.registre || []), [c.id, t, g, transcorregut]].slice(-4000);
+  desa();
+  s.fetes++;
+  s.girada = false;
+  if (!s.cua.length && infoDe(t) && !E.dies[t]?.blocs?.anki) patchLog(t, l => { l.blocs.anki = true; });
+  renderRepas();
+  sonaFront();
+}
+function renderRepas() {
+  const root = $("#v-repas");
+  const cap = h("header", { class: "cap" }, h("p", { class: "eyebrow" }, llarg(avui())), h("h1", null, "复习卡片"));
+  const s = S.sessio;
+  if (!s || !s.cua.length) {
+    const { repassos, noves } = cua();
+    const res = !repassos.length && !noves.length;
+    return posa(root, cap,
+      s?.fetes ? h("div", { class: "bloc" }, h("span", { class: "eyebrow" }, "完成"), h("p", null, `复习了 ${s.fetes} 张卡片。今天的复习已经打勾了。`)) : null,
+      h("div", { class: "bloc" },
+        h("p", null, res ? "现在没有要复习的卡片。明天还有新的。"
+          : `你有 ${repassos.length} 张复习、${noves.length} 张新卡片。`),
+        h("p", { class: "estat" }, "看到中文：先用加泰罗尼亚语大声说出来，再翻卡片。听到加泰罗尼亚语：想一想是什么意思，你会怎么回答。"),
+        h("p", { class: "estat" }, "新卡片你还不会，没关系：先想一想，再翻过来，跟着录音说两遍。"),
+        res ? null : h("div", null, h("button", { class: "btn primari", onclick: comencaRepas }, "开始复习"))));
+  }
+  const f = s.cua[0].c.f, dir = f.t === "D";
+  posa(root, cap,
+    h("p", { class: "estat" }, `已完成 ${s.fetes} · 还剩 ${s.cua.length}${s.cua[0].nova ? " · 新卡片" : ""}`),
+    h("div", { class: "targeta" },
+      h("span", { class: "etiqueta" }, dir ? "用加泰罗尼亚语大声说出来" : "对方说了什么？"),
+      dir ? h("p", { class: "zh" + (s.girada ? " petit" : "") }, f.zh) : null,
+      (!dir || s.girada) ? h("button", { class: "play gran", id: "repas-play", "aria-label": "播放", svg: SVG.play, onclick: e => sona(f.so, e.currentTarget) }) : null,
+      s.girada ? [
+        h("span", { class: "ca", lang: "ca" }, f.ca),
+        glossa(f.mots),
+        dir ? null : h("p", { class: "zh petit" }, f.zh),
+        f.resp ? h("div", { class: "resp" }, h("span", { class: "etiqueta" }, "回答"), h("span", { class: "ca", lang: "ca" }, f.resp),
+          h("span", { class: "zh" }, f.resp_zh), botoPlay(f.resp_so, f.resp, true)) : null,
+        dir ? h("p", { class: "estat" }, "模仿录音，大声说两遍。") : null] : null),
+    s.girada
+      ? h("div", { class: "respostes" },
+        h("button", { class: "btn", onclick: () => respon(false) }, dir ? "没说出来" : "没听懂"),
+        h("button", { class: "btn be", onclick: () => respon(true) }, dir ? "说对了" : "听懂了"))
+      : h("button", { class: "btn primari", style: "min-height:56px", onclick: gira }, "翻卡片"),
+    h("div", null, h("button", { class: "btn", onclick: () => { S.sessio = null; reproductor.pause(); renderRepas(); } }, "先到这里")));
+}
+
+// ---------- Vista: Setmana ----------
+let setmanaSel = null;
+function setmanaVisible() {
+  if (setmanaSel != null) return SETMANES[setmanaSel];
+  const n = diesEntre(E.inici, avui()) + 1;
+  return SETMANES.find(w => w.dies.some(d => d.n === n)) || (n < 1 ? SETMANES[0] : SETMANES.at(-1));
+}
+function renderSetmana() {
+  const root = $("#v-setmana");
+  const w = setmanaVisible(), i = SETMANES.indexOf(w);
+  const t = avui();
+  const rang = `${curt(dataDe(w.dies[0].n))} – ${curt(dataDe(w.dies.at(-1).n))}`;
+  const obre = d => { S.data = d; mostra("avui"); };
+  posa(root,
+    h("header", { class: "cap" },
+      h("div", { class: "cap-nav" },
+        h("button", { class: "icona-btn", "aria-label": "上一周", disabled: i <= 0, onclick: () => { setmanaSel = i - 1; renderSetmana(); } }, "‹"),
+        h("span", { class: "eyebrow" }, `第${w.num}周 · ${rang}`),
+        h("button", { class: "icona-btn", "aria-label": "下一周", disabled: i >= SETMANES.length - 1, onclick: () => { setmanaSel = i + 1; renderSetmana(); } }, "›")),
+      h("h1", null, w.titol.replace(/^第.周：/, ""))),
+    h("div", { class: "linia", role: "list" }, w.dies.map(d => {
+      const data = dataDe(d.n);
+      const { fets, total } = fetsDe(data);
+      const estat = fets === total && total ? "fet" : fets ? "parcial" : "";
+      return h("button", { class: `estacio ${estat}${data === t ? " avui" : ""}`, role: "listitem", "aria-label": `${llarg(data)}：${d.tema}，完成 ${fets}/${total}`, onclick: () => obre(data) },
+        h("span", { class: "punt-e" }, estat === "fet" ? "完" : String(parse(data).getDate())),
+        h("span", { class: "nom" }, SETMANA_DIES[parse(data).getDay()].slice(-1)));
+    })),
+    h("ul", { class: "dies" }, w.dies.map(d => {
+      const data = dataDe(d.n);
+      const { fets, total } = fetsDe(data);
+      const passat = data <= t;
+      return h("li", null, h("button", { class: "dia-fila" + (data === t ? " avui" : ""), onclick: () => obre(data) },
+        h("span", { class: "data" }, `${curt(data)}`, h("br"), SETMANA_DIES[parse(data).getDay()]),
+        h("span", { style: "min-width:0;display:grid" }, h("span", { class: "tema" }, d.tema), h("span", { class: "sub" }, `${d.escena.titol} · ${d.historia.titol}`)),
+        fets === total && total ? h("span", { class: "chip fet" }, "完成") : passat || fets ? h("span", { class: "chip" }, `${fets}/${total}`) : h("span")));
+    })));
+}
+
+// ---------- Vista: Progrés ----------
+function estadistiques() {
+  const t = avui();
+  const dies = totsDies().map(x => dataDe(x.dia.n)).filter(d => d <= t);
+  let complets = 0, ok = 0, total = 0;
+  for (const d of dies) {
+    const { fets, total: tt } = fetsDe(d);
+    if (tt && fets === tt) complets++;
+    const es = E.dies[d]?.escolta;
+    if (es) { ok += es.ok; total += es.total; }
+  }
+  let ratxa = 0, d = t;
+  if (!compta(E.dies[d])) d = sumaDies(d, -1);
+  while (compta(E.dies[d])) { ratxa++; d = sumaDies(d, -1); }
+  return { dies: dies.length, complets, ratxa, frases: totesTargetes().filter(estatDe).length,
+    repassos: (E.registre || []).length, escolta: total ? Math.round(100 * ok / total) : null };
+}
+const nivell = (fets, total) => !total || !fets ? 0 : fets === total ? 4 : fets / total <= 1 / 3 ? 1 : fets / total <= 2 / 3 ? 2 : 3;
+function renderProgres() {
+  const root = $("#v-progres");
+  const st = estadistiques();
+  const t = avui();
+  const kpi = (label, valor, unitat, peu) => h("div", { class: "kpi" },
+    h("span", { class: "label" }, label),
+    h("span", { class: "valor" }, valor, unitat ? h("small", null, " " + unitat) : null),
+    peu ? h("span", { class: "peu" }, peu) : null);
+  const detall = h("div", { class: "bloc", id: "detall", hidden: true });
+  const mostraDetall = d => {
+    S.celSel = d;
+    root.querySelectorAll(".cel").forEach(c => c.classList.toggle("sel", c.dataset.d === d));
+    const { fets, total } = fetsDe(d), es = E.dies[d]?.escolta;
+    detall.hidden = false;
+    detall.replaceChildren(
+      h("span", { class: "eyebrow" }, llarg(d)),
+      h("p", null, `${infoDe(d)?.dia.tema || ""} · 完成 ${fets}/${total}${es ? ` · 听力 ${es.ok}/${es.total}` : ""}`),
+      h("div", null, h("button", { class: "btn", onclick: () => { S.data = d; mostra("avui"); } }, "打开这一天")));
+  };
+  // Les frases que més li costen: les que ha fallat més vegades
+  const totes = totesTargetes();
+  const fallades = {};
+  for (const [id, , g] of E.registre || []) if (g === 1) fallades[id] = (fallades[id] || 0) + 1;
+  const dificils = totes.filter(c => fallades[c.id]).sort((a, b) => fallades[b.id] - fallades[a.id]).slice(0, 8);
+  const perSetmana = SETMANES.filter(w => dataDe(w.dies[0].n) <= t).map(w => {
+    let complets = 0, frases = 0, ok = 0, total = 0;
+    for (const dia of w.dies) {
+      const data = dataDe(dia.n);
+      if (data > t) continue;
+      const { fets, total: tt } = fetsDe(data), log = E.dies[data] || {};
+      if (tt && fets === tt) complets++;
+      if (log.blocs?.anki) frases += dia.frases.length;
+      if (log.escolta) { ok += log.escolta.ok; total += log.escolta.total; }
+    }
+    return { w, complets, frases, escolta: total ? Math.round(100 * ok / total) + "%" : "—" };
+  }).reverse();
+  posa(root,
+    h("header", { class: "cap" }, h("p", { class: "eyebrow" }, "进度"), h("h1", null, "你的成绩")),
+    h("div", { class: "kpis" },
+      kpi("连续天数", String(st.ratxa), "天", "每天都复习了卡片"),
+      kpi("完成的天数", String(st.complets), `/ ${st.dies}`, "三站都完成"),
+      kpi("学过的句子", String(st.frases), null, "已经见过的卡片"),
+      kpi("听力", st.escolta == null ? "—" : String(st.escolta), st.escolta == null ? null : "%", "第一次就听懂的句子"),
+      kpi("复习次数", String(st.repassos), null, "一共翻了多少次卡片")),
+    perSetmana.length ? h("section", { class: "bloc" },
+      h("h2", null, "每一周"),
+      h("div", { class: "taula-wrap" }, h("table", null,
+        h("thead", null, h("tr", null, ["周", "完成的天数", "句子", "听力"].map(x => h("th", { scope: "col" }, x)))),
+        h("tbody", null, perSetmana.map(s => h("tr", null,
+          h("td", null, `第${s.w.num}周`), h("td", null, `${s.complets}/7`), h("td", null, String(s.frases)), h("td", null, s.escolta))))))) : null,
+    h("section", { class: "bloc" },
+      h("h2", null, "每一天"),
+      h("div", { class: "graella" },
+        h("span"), [1, 2, 3, 4, 5, 6, 7].map(x => h("span", { class: "cap-col" }, String(x))),
+        SETMANES.map(w => [h("span", { class: "cap-fila" }, `${w.num}周`), w.dies.map(dia => {
+          const data = dataDe(dia.n);
+          const { fets, total } = fetsDe(data);
+          const futur = data > t;
+          const n = futur ? 0 : nivell(fets, total);
+          return h("button", { class: `cel n${n}${futur ? " futur" : ""}${data === t ? " avui" : ""}${S.celSel === data ? " sel" : ""}`, "data-d": data,
+            disabled: futur, "aria-label": `${llarg(data)}：${futur ? "还没到" : `完成 ${fets}/${total}`}`,
+            onclick: () => mostraDetall(data) }, n === 4 ? "完" : "");
+        })])),
+      h("div", { class: "llegenda", "aria-hidden": "true" },
+        [["0", "没做"], ["1", "一点"], ["2", "一半"], ["3", "差不多"], ["4", "完成"]].map(([k, x]) =>
+          h("span", null, h("i", { style: `background:var(--heat-${k})` }), x))),
+      detall),
+    h("section", { class: "bloc" },
+      h("h2", null, "最难的句子"),
+      dificils.length ? h("ul", { class: "costat" }, dificils.map(c => h("li", null,
+        botoPlay(c.f.so, c.f.ca, true),
+        h("span", { style: "display:grid;min-width:0" }, h("span", { class: "ca", lang: "ca" }, c.f.ca), h("span", { class: "zh" }, `${c.f.zh} · 错了 ${fallades[c.id]} 次`)))))
+        : h("p", { class: "estat" }, "复习时没说出来的句子会出现在这里。")),
+    copia());
+  if (S.celSel) mostraDetall(S.celSel);
+}
+// Còpia de seguretat del progrés: copiar el codi i enganxar-lo si canvia de mòbil o de navegador
+function copia() {
+  const codi = () => btoa(unescape(encodeURIComponent(JSON.stringify(E))));
+  const area = h("textarea", { readonly: true, "aria-label": "进度代码" });
+  const entrada = h("textarea", { placeholder: "把之前复制的代码粘贴到这里", "aria-label": "粘贴进度代码" });
+  return h("details", { class: "plec copia", ontoggle: () => { area.value = codi(); } },
+    h("summary", null, "备份进度"),
+    h("p", { class: "estat", style: "margin:8px 0" }, "进度只保存在这个手机上。换手机或换浏览器之前，复制这段代码发给自己，然后在新的地方粘贴回来。"),
+    area,
+    h("div", { class: "fila", style: "margin:8px 0 16px" }, h("button", { class: "btn", onclick: async ev => {
+      area.select(); try { await navigator.clipboard.writeText(area.value); } catch (_) { document.execCommand?.("copy"); }
+      ev.currentTarget.textContent = "已复制";
+    } }, "复制代码")),
+    entrada,
+    h("div", { class: "fila", style: "margin-top:8px" }, h("button", { class: "btn", onclick: () => {
+      try {
+        const nou = JSON.parse(decodeURIComponent(escape(atob(entrada.value.trim()))));
+        if (!nou.inici || !nou.srs) throw 0;
+        Object.keys(E).forEach(k => delete E[k]); Object.assign(E, nou); desa();
+        S.sessio = null; for (const k in ginys) delete ginys[k];
+        mostra("avui");
+      } catch (_) { alert("代码不对，请重新复制。"); }
+    } }, "恢复进度")));
+}
+
+// ---------- Estructura general ----------
+const VISTES = [["avui", "今天"], ["repas", "复习"], ["setmana", "本周"], ["progres", "进度"]];
+function muntaNav() {
+  $("#nav").replaceChildren(...VISTES.map(([v, t]) => h("button", { "data-v": v, onclick: () => mostra(v) },
+    h("span", { svg: SVG[v], style: "display:grid" }), t)));
+}
+function mostra(v) {
+  S.vista = v;
+  for (const [id] of VISTES) $("#v-" + id).hidden = id !== v;
+  document.querySelectorAll("#nav button").forEach(b => b.toggleAttribute("aria-current", false) || (b.dataset.v === v && b.setAttribute("aria-current", "page")));
+  try { history.replaceState(null, "", "#" + v); } catch (_) {}
+  refresca(true);
+  window.scrollTo(0, 0);
+}
+let construit = null;
+function refresca(estructural) {
+  if (S.vista === "avui") {
+    if (estructural || construit !== S.data) { construit = S.data; buildAvui(); }
+    else syncAvui();
+  } else if (S.vista === "repas") { if (estructural || !S.sessio) renderRepas(); }
+  else if (S.vista === "setmana") renderSetmana();
+  else if (S.vista === "progres") renderProgres();
+}
+// Si la pàgina queda oberta d'un dia per l'altre, en tornar-hi mostra el dia nou
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && S.data !== avui() && construit === S.data && S.vista === "avui") { S.data = avui(); refresca(true); }
+});
+
+const inicial = location.hash.slice(1);
+muntaNav();
+mostra(VISTES.some(([v]) => v === inicial) ? inicial : "avui");
+})();
+</script>
+</body>
+</html>
