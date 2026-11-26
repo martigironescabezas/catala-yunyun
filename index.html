@@ -382,7 +382,10 @@ const llistaNoves = noves => noves?.length ? h("ul", { class: "frases" }, noves.
   h("div", { class: "frase-text" }, h("span", { class: "ca", lang: "ca" }, n.c), h("span", { class: "zh" }, n.z))))) : null;
 
 function ginyEscena(data, dia) {
-  const e = dia.escena, arrel = h("div", { class: "esc" });
+  const e = dia.escena, arrel = h("div", { class: "esc" }), cos = h("div");
+  // Les paraules noves, en un desplegable que es queda a dalt durant tots els passos (es pot plegar)
+  posa(arrel, e.noves.length ? h("details", { class: "plec", open: true },
+    h("summary", null, `${e.noves.length} 个新词`), h("p", { class: "estat" }, "其他的你都学过了。"), llistaNoves(e.noves)) : null, cos);
   const tot = [e.linies[0].n[0], e.linies.at(-1).n[1]];
   let pas = 0, cua = [], fetes = 0, vista = false, triada = null, final = null;
   const fallades = new Set();
@@ -392,8 +395,6 @@ function ginyEscena(data, dia) {
   const botoGran = (tram, nom) => h("button", { class: "play gran", "aria-label": nom, svg: SVG.play, onclick: ev => sonaTram(e.audio, tram, ev.currentTarget) });
   const vistes = [
     () => [titol(0, e.titol), h("p", null, e.situacio),
-      e.noves.length ? h("p", { class: "estat" }, "今天的新词。其他的你都学过了。") : null,
-      llistaNoves(e.noves),
       h("button", { class: "btn primari", onclick: () => anar(1) }, "开始")],
     () => {
       const p = e.pregunta;
@@ -429,7 +430,7 @@ function ginyEscena(data, dia) {
       audioEl(e.audio, "esc"),
       h("button", { class: "btn", onclick: () => { fallades.clear(); triada = null; pas = 0; pinta(); } }, "再来一遍")],
   ];
-  const pinta = () => posa(arrel, vistes[pas]());
+  const pinta = () => posa(cos, vistes[pas]());
   pinta();
   return arrel;
 }
